@@ -18,7 +18,6 @@ func _init() -> void:
 	var hands: Resource = load("res://assets/characters/hand_motion.res")
 	var rest: Dictionary = hands.get("arms_rest")
 	var grip_l: Dictionary = hands.get("left_on_grip_fingers")
-	var grip_r: Dictionary = hands.get("right_hand", {}) # placeholder
 	print("left_on_grip_fingers keys:", grip_l.keys())
 	var clips: Dictionary = hands.get("clips")
 	var reload_fingers: Dictionary = clips["reload"].fingers[0]
@@ -26,8 +25,8 @@ func _init() -> void:
 
 	# Mixamo rest local rotations of finger chains (relative to parent).
 	var mixamo_axes := {}
-	for side in ["Left"]:
-		for finger in ["Index", "Middle", "Ring", "Pinky", "Thumb"]:
+	for side: String in ["Left"]:
+		for finger: String in ["Index", "Middle", "Ring", "Pinky", "Thumb"]:
 			var rest_chain := Basis.IDENTITY
 			var posed_chain := Basis.IDENTITY
 			for k in [1, 2, 3]:
@@ -52,8 +51,8 @@ func _init() -> void:
 		var packed := load("res://assets/characters/agents/" + file) as PackedScene
 		var inst := packed.instantiate()
 		var skel := inst.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-		for side in ["Left", "Right"]:
-			var key := side.substr(0, 1)
+		for side: String in ["Left", "Right"]:
+			var key: String = side.substr(0, 1)
 			var hand := skel.find_bone(side + "Hand")
 			var middle := skel.find_bone(side + "HandMiddle1")
 			var thumb := skel.find_bone(side + "HandThumb1")
