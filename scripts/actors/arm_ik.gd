@@ -297,7 +297,6 @@ func _solve(side: Dictionary, target_ref: Transform3D) -> void:
 	# arms would put it, so the weapon ends up inside the hand.
 	var profile: Dictionary = side.profile
 	if not profile.is_empty() and false:
-		var ref: Dictionary = REF_FRAME[side.key]
 		var palm_ref := target_ref.origin + target_ref.basis * (ref["palm"] as Vector3)
 		var palm_now := target_ref.origin + wanted_ref * (profile["palm"] as Vector3)
 		target_ref.origin += palm_ref - palm_now
