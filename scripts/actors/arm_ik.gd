@@ -322,7 +322,7 @@ func _solve(side: Dictionary, target_ref: Transform3D) -> void:
 	lower.basis = Basis(Quaternion(old_lower_dir, new_lower_dir)) * lower.basis
 
 	# Share half of the wrist roll into the forearm so wrists never twist unnaturally.
-	var wanted := (turn * target_ref.basis.orthonormalized()) * (side.fix as Basis)
+	var wanted := turn * wanted_ref
 	var delta_q := (lower.basis.orthonormalized().inverse() * wanted.orthonormalized()).get_rotation_quaternion()
 	var twist_axis := lower.basis.orthonormalized().inverse() * new_lower_dir
 	var proj := Vector3(delta_q.x, delta_q.y, delta_q.z).dot(twist_axis)
