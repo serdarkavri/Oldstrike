@@ -123,8 +123,13 @@ func _test_view_model() -> void:
 		worst_palm = maxf(worst_palm, palm_off)
 		# The fingers have to point the same way as the authored Mixamo grip.
 		if data.id == &"m4a1":
+			var skel := view._skeleton
+			var hg := skel.get_bone_global_pose(skel.find_bone("RightHand"))
+			var knuckle := skel.get_bone_rest(skel.find_bone("RightHandIndex1")).origin
 			print("   DEBUG measured=", view._ik.palm_position(false) * 100.0, " predicted=",
 					view._ik.palm_point(view._ik.right_hand, false) * 100.0, " wrist=", view._ik.right_hand.origin * 100.0)
+			print("   DEBUG hand_global=", hg, " ref=", view._ik._skeleton_to_ref())
+			print("   DEBUG palm_from_hand=", (view._ik._skeleton_to_ref() * (hg * knuckle)).origin * 100.0)
 		var finger := (view._ik.palm_position(false) - view._ik.right_hand.origin).normalized()
 		var wanted := (view._ik.right_hand.basis.orthonormalized() * ArmIK.REF_FRAME["R"]["finger"]).normalized()
 		var angle := rad_to_deg(finger.angle_to(wanted))
