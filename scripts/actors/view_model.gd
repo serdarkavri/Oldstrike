@@ -21,6 +21,8 @@ const MELEE_TIME := 0.45
 const THROW_TIME := 0.44
 const PUMP_TIME := 0.42
 const INSPECT_TIME := 2.6
+## The knuckles sit above the grip of a held knife.
+const KNIFE_GRIP_OFFSET := Vector3(0.0, 0.045, 0.012)
 const SWINGS: Array[Array] = [
 	[[0.0, Vector3.ZERO, Vector3.ZERO], [0.16, Vector3(0.07, 0.07, 0.04), Vector3(0.3, -0.7, -0.6)],
 		[0.42, Vector3(-0.26, -0.02, -0.12), Vector3(-0.75, 0.7, 0.75)], [1.0, Vector3.ZERO, Vector3.ZERO]],
@@ -363,6 +365,7 @@ func _pose(gun_at: Transform3D) -> void:
 	if gun.data.is_knife():
 		left = Transform3D(Basis.from_euler(Vector3(0.75, -0.5, -0.5)), Vector3(-0.17, -0.235, -0.33)) * ArmIK.HANDS.left_on_grip
 		_hold.fingers = ArmIK.HANDS.left_on_grip_fingers
+		_anchor_knife(left)
 	gun.transform = gun_at
 	gun.visible = _task_blend < 0.7
 	right = gun_at * right
@@ -402,6 +405,15 @@ func _pose(gun_at: Transform3D) -> void:
 	_ik.right_hand = right
 	_ik.left_hand = left
 	_ik.apply()
+
+
+## Moves the knife so that its grip sits in the fist of the given hand target.
+func _anchor_knife(left_target: Transform3D) -> void:
+	if _knife == null or not is_instance_valid(gun) or gun.data == null:
+		return
+	var palm := _ik.palm_point(left_target, true)
+	var grip := _knife.transform * Vector3(0, -gun.data.grip.y, gun.data.grip.x)
+	_knife.transform = _knife.transform.translated(palm - KNIFE_GRIP_OFFSET - grip)
 
 
 func _task_pose() -> Array[Transform3D]:
