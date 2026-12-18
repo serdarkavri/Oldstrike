@@ -115,7 +115,7 @@ func _measure_hand(side: String, key: String) -> Dictionary:
 		"curl": normal.cross(finger).normalized(),
 		"thumb": -normal,
 		"palm": knuckles * _world_scale,
-		"fix": target * source.inverse(),
+		"fix": Basis(Vector3(0, 1, 0), Vector3(0, 0, -1), Vector3(-1, 0, 0)) if key == "R" else Basis(Vector3(0, -1, 0), Vector3(0, 0, -1), Vector3(1, 0, 0)),
 	}
 
 
