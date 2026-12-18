@@ -5,7 +5,7 @@ func _init() -> void:
 	_probe("res://assets/characters/arms.glb")
 	for file in ["arms_ct_fg.glb", "arms_ct_gear.glb", "arms_ct_suit.glb", "arms_ct_soldier.glb",
 			"arms_t_balaclava.glb", "arms_t_enforcer.glb", "arms_t_stalker.glb", "arms_t_insurgent.glb"]:
-		var path := "res://assets/characters/agents/" + file
+		var path: String = "res://assets/characters/agents/" + file
 		if ResourceLoader.exists(path):
 			_probe(path)
 	quit()
