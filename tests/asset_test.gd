@@ -165,7 +165,9 @@ func _test_cleanup() -> void:
 	# Fixed seed: the bots must die in the same order every run, otherwise the
 	# object count at the sampling points moves by more than the leak itself.
 	seed(4242)
-	for i in 4:
+	# The first match fills the static caches of the weapon models, so it is a
+	# warm-up and not part of the measurement.
+	for i in 5:
 		Game.mode = Game.Mode.FREE_FOR_ALL
 		Game.bot_count = 5
 		var controller: MatchController = load(Game.MATCH_SCENE).instantiate()
@@ -174,5 +176,6 @@ func _test_cleanup() -> void:
 		controller.queue_free()
 		Sfx.stop_all()
 		await _frames(20)
-		counts.append(int(Performance.get_monitor(Performance.OBJECT_COUNT)))
+		if i > 0:
+			counts.append(int(Performance.get_monitor(Performance.OBJECT_COUNT)))
 	_check(counts[3] - counts[0] < 60, "matches do not leak objects %s" % [counts])
