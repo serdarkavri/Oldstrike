@@ -54,8 +54,6 @@ var _sides: Array[Dictionary] = []
 var _spine: Array[int] = []
 var _world_scale := 1.0
 var _solved_targets: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
-var _debug_once := true
-var _debug2 := true
 
 
 func setup(skeleton: Skeleton3D, wrist_fix: Dictionary = {}) -> void:
@@ -117,7 +115,7 @@ func _measure_hand(side: String, key: String) -> Dictionary:
 		"curl": normal.cross(finger).normalized(),
 		"thumb": -normal,
 		"palm": knuckles * _world_scale,
-		"fix": Basis(Vector3(0, 1, 0), Vector3(0, 0, -1), Vector3(-1, 0, 0)) if key == "R" else Basis(Vector3(0, -1, 0), Vector3(0, 0, -1), Vector3(1, 0, 0)),
+		"fix": target * source.inverse(),
 	}
 
 
@@ -298,12 +296,6 @@ func _solve(side: Dictionary, target_ref: Transform3D) -> void:
 	# The wrist target points at the wrist bone. Put the palm where the Mixamo
 	# arms would put it, so the weapon ends up inside the hand.
 	var profile: Dictionary = side.profile
-	if not profile.is_empty() and _debug_once:
-		_debug_once = false
-		print("DEBUG fix=", side.fix, " palm_local=", profile["palm"], " curl=", profile["curl"])
-		print("DEBUG target_ref.basis=", target_ref.basis, " wanted_ref=", wanted_ref)
-		print("DEBUG palm_predicted=", target_ref.origin + wanted_ref * (profile["palm"] as Vector3),
-				" target_origin=", target_ref.origin)
 	if not profile.is_empty():
 		var ref: Dictionary = REF_FRAME[side.key]
 		var palm_ref := target_ref.origin + target_ref.basis * (ref["palm"] as Vector3)
@@ -384,9 +376,6 @@ func _solve(side: Dictionary, target_ref: Transform3D) -> void:
 	var final := _skeleton.get_bone_global_pose(side.hand)
 	final.basis = final.basis.orthonormalized().slerp(wanted.orthonormalized(), weight)
 	_skeleton.set_bone_global_pose(side.hand, final)
-	if not profile.is_empty() and _debug2:
-		_debug2 = false
-		print("DEBUG hand_global=", final, " wanted=", wanted)
 
 
 static func grip_pose(gun: WeaponModel) -> Transform3D:
