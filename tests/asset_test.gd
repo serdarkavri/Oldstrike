@@ -105,6 +105,7 @@ func _test_view_model() -> void:
 	view.set_agent(Game.AGENTS[0])
 	view.set_knife(Game.weapon(&"knife"))
 	var bad_weapons: Array[String] = []
+	var worst_palm := 0.0
 	for data in Game.WEAPONS:
 		view.set_weapon(data, true)
 		for i in 35:
@@ -118,9 +119,10 @@ func _test_view_model() -> void:
 		var sight_mm := Vector2(sight.x, sight.y).length() * 1000.0
 		# The palm has to sit on the grip, not only the wrist bone near it.
 		var palm_off := view._ik.palm_position(false).distance_to(view.gun.transform.origin) * 100.0
+		worst_palm = maxf(worst_palm, palm_off)
 		if not (view.aim_blend == 1.0 and err < 0.03 and sight_mm < 4.5 and palm_off < 8.0):
 			bad_weapons.append("%s(err=%.1fcm,sight=%.1fmm,palm=%.1fcm)" % [data.id, err * 100.0, sight_mm, palm_off])
-	_check(bad_weapons.is_empty(), "all %d weapons fit 1st-person hands & sights %s" % [Game.WEAPONS.size(), bad_weapons])
+	_check(bad_weapons.is_empty(), "all %d weapons fit 1st-person hands & sights (worst palm %.1f cm) %s" % [Game.WEAPONS.size(), worst_palm, bad_weapons])
 
 	# Verify left-handed mirror mode doesn't corrupt IK.
 	Settings.change(&"left_handed", true)
