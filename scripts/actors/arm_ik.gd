@@ -106,14 +106,20 @@ func _measure_hand(side: String, key: String) -> Dictionary:
 	if count == 0:
 		return {}
 	knuckles /= float(count)
+	var local_finger := _skeleton.get_bone_rest(middle).origin.normalized()
+	var local_thumb := _skeleton.get_bone_rest(thumb).origin.normalized()
+	var palm_sign := 1.0 if side == "Left" else -1.0
+	var local_palm := (local_finger.cross(local_thumb) * palm_sign).normalized()
+	var local_curl := local_finger.cross(local_palm).normalized()
+	var local_thumb_curl := local_thumb.cross(local_palm).normalized()
 	var ref: Dictionary = REF_FRAME[key]
 	var source := Basis(finger, normal, finger.cross(normal))
 	var target := Basis(ref["finger"], ref["normal"], (ref["finger"] as Vector3).cross(ref["normal"]))
 	return {
 		"finger": finger,
 		"normal": normal,
-		"curl": normal.cross(finger).normalized(),
-		"thumb": -normal,
+		"curl": local_curl,
+		"thumb": local_thumb_curl,
 		"palm": knuckles * _world_scale,
 		"fix": target * source.inverse(),
 	}
