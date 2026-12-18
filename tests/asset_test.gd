@@ -119,13 +119,15 @@ func _test_view_model() -> void:
 		var sight_mm := Vector2(sight.x, sight.y).length() * 1000.0
 		# The palm has to sit on the grip, not only the wrist bone near it.
 		var palm_off := view._ik.palm_position(false).distance_to(view.gun.transform.origin) * 100.0
-		if data.id == &"m4a1":
-			print("   DEBUG palm=", view._ik.palm_position(false) * 100.0, " grip=", view.gun.transform.origin * 100.0,
-					" wrist_target=", view._ik.right_hand.origin * 100.0, " canonical=", view._is_canonical_arms)
 		worst_palm = maxf(worst_palm, palm_off)
-		if not (view.aim_blend == 1.0 and err < 0.03 and sight_mm < 4.5 and palm_off < 8.0):
-			bad_weapons.append("%s(err=%.1fcm,sight=%.1fmm,palm=%.1fcm)" % [data.id, err * 100.0, sight_mm, palm_off])
-	_check(bad_weapons.is_empty(), "all %d weapons fit 1st-person hands & sights (worst palm %.1f cm) %s" % [Game.WEAPONS.size(), worst_palm, bad_weapons])
+		# The fingers have to point the same way as the authored Mixamo grip.
+		var finger := (view._ik.palm_position(false) - view._ik.right_hand.origin).normalized()
+		var wanted := (view._ik.right_hand.basis.orthonormalized() * ArmIK.REF_FRAME["R"]["finger"]).normalized()
+		var angle := rad_to_deg(finger.angle_to(wanted))
+		worst_angle = maxf(worst_angle, angle)
+		if not (view.aim_blend == 1.0 and err < 0.03 and sight_mm < 4.5 and palm_off < 8.0 and angle < 15.0):
+			bad_weapons.append("%s(err=%.1fcm,sight=%.1fmm,palm=%.1fcm,angle=%.1fdeg)" % [data.id, err * 100.0, sight_mm, palm_off, angle])
+	_check(bad_weapons.is_empty(), "all %d weapons fit 1st-person hands & sights (worst palm %.1f cm, angle %.1f deg) %s" % [Game.WEAPONS.size(), worst_palm, worst_angle, bad_weapons])
 
 	# Verify left-handed mirror mode doesn't corrupt IK.
 	Settings.change(&"left_handed", true)
