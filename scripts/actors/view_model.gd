@@ -10,8 +10,8 @@ enum Task { NONE, PLANT, DEFUSE }
 const ARMS := preload("res://assets/characters/arms.glb")
 const DEFAULT_ARMS_PATH := "res://assets/characters/arms.glb"
 const BOMB := preload("res://assets/weapons/c4.glb")
-const HIP := Vector3(0.09, -0.18, -0.17)
-const HIP_SHORT := Vector3(0.09, -0.155, -0.28)
+const HIP := Vector3(0.12, -0.195, -0.23)
+const HIP_SHORT := Vector3(0.115, -0.17, -0.32)
 const HIP_KNIFE := Vector3(0.145, -0.16, -0.34)
 const KNIFE_TURN := Vector3(-0.32, 0.38, 0.32)
 const HIP_CLAW := Vector3(0.16, -0.125, -0.36)
@@ -300,7 +300,7 @@ func update(delta: float, look: Vector2, speed: float, aiming: bool, sprinting: 
 	hip += gun.data.hip_offset + Settings.viewmodel_offset * 0.01 + Vector3(-0.006, 0.008, 0.012) * _crouch_blend
 	var sights := Vector3(-gun.sight_point.x, -gun.sight_point.y, -gun.data.aim_distance)
 	var at := hip.lerp(sights, aim)
-	var rest_turn := CLAW_TURN if claw else (KNIFE_TURN if knife else Vector3(deg_to_rad(0.5), deg_to_rad(1.6), 0.0))
+	var rest_turn := CLAW_TURN if claw else (KNIFE_TURN if knife else Vector3(deg_to_rad(-1.2), deg_to_rad(3.2), deg_to_rad(-1.5)))
 	var turn := rest_turn * (1.0 - aim)
 	at += bob + _offset + Vector3(_sway.x, -_sway.y, 0) * (0.45 - aim * 0.35)
 	turn += _tilt + Vector3(_sway.y * -1.0, _sway.x * 1.1, _sway.x * 1.6 + cos(_bob) * 0.012 * stride) * (1.0 - aim * 0.75)
