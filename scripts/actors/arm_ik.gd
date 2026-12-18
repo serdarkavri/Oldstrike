@@ -54,6 +54,7 @@ var _sides: Array[Dictionary] = []
 var _spine: Array[int] = []
 var _world_scale := 1.0
 var _solved_targets: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var _debug_once := true
 
 
 func setup(skeleton: Skeleton3D, wrist_fix: Dictionary = {}) -> void:
@@ -296,6 +297,9 @@ func _solve(side: Dictionary, target_ref: Transform3D) -> void:
 	# The wrist target points at the wrist bone. Put the palm where the Mixamo
 	# arms would put it, so the weapon ends up inside the hand.
 	var profile: Dictionary = side.profile
+	if not profile.is_empty() and _debug_once:
+		_debug_once = false
+		print("DEBUG fix=", side.fix, " palm_local=", profile["palm"], " curl=", profile["curl"])
 	if not profile.is_empty():
 		var ref: Dictionary = REF_FRAME[side.key]
 		var palm_ref := target_ref.origin + target_ref.basis * (ref["palm"] as Vector3)
