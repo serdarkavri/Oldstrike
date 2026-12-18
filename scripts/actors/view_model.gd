@@ -518,6 +518,8 @@ func _offhand_pose(normal: Transform3D) -> Transform3D:
 	var held := Transform3D(Basis.from_euler(Vector3(1.1 - lob * 1.3, 0.1, 0.4)),
 		Vector3(-0.19, -0.125, -0.39).lerp(Vector3(-0.08, -0.04, -0.6), lob))
 	var blend := (1.0 - smoothstep(0.55, 1.0, progress)) if _throw_left > 0.0 else smoothstep(0.0, 1.0, _cock_blend)
+	var left_target := normal.interpolate_with(held * ArmIK.HANDS.left_on_grip, blend)
+	var palm := _ik.palm_point(left_target, true)
 	_grenades[_grenade].transform = Transform3D(held.basis, palm + Vector3(0.025, 0.01, -0.015))
 	_grenades[_grenade].visible = blend > 0.4 and progress < 0.35
-	return normal.interpolate_with(held * ArmIK.HANDS.left_on_grip, blend)
+	return left_target
