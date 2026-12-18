@@ -120,6 +120,7 @@ func _measure_hand(side: String, key: String) -> Dictionary:
 		"normal": normal,
 		"curl": local_curl,
 		"thumb": local_thumb_curl,
+		"thumb_tuck": local_palm * (-palm_sign),
 		"palm": knuckles * _world_scale,
 		"fix": target * source.inverse(),
 	}
@@ -181,6 +182,7 @@ func set_canonical_fingers(left_curl: float, right_curl: float, closed_right_ind
 				var delta_q := Quaternion(local_axis, amount * CURL_SHARE[k])
 				_skeleton.set_bone_pose_rotation(idx, delta_q * rest_b.get_rotation_quaternion())
 				parent_basis = parent_basis * rest_b
+		var hand_tuck_axis: Vector3 = profile.get("thumb_tuck", Vector3.UP)
 		var thumb_parent := Basis.IDENTITY
 		for k in 3:
 			var tidx := _skeleton.find_bone("%sHandThumb%d" % [prefix, k + 1])
@@ -188,7 +190,9 @@ func set_canonical_fingers(left_curl: float, right_curl: float, closed_right_ind
 				continue
 			var rest_b := _skeleton.get_bone_rest(tidx).basis.orthonormalized()
 			var local_axis := (thumb_parent.inverse() * hand_thumb_axis).normalized()
-			var delta_q := Quaternion(local_axis, curl * 0.42 * CURL_SHARE[k])
+			var delta_q := Quaternion(local_axis, curl * 0.55 * CURL_SHARE[k])
+			if k == 0:
+				delta_q = Quaternion(hand_tuck_axis, 0.7) * delta_q
 			_skeleton.set_bone_pose_rotation(tidx, delta_q * rest_b.get_rotation_quaternion())
 			thumb_parent = thumb_parent * rest_b
 
