@@ -123,7 +123,7 @@ func _rebuild_model(target_path: String) -> void:
 	_ik = ArmIK.new()
 	_ik.max_shoulder_shift = 0.22
 	_skeleton.add_child(_ik)
-	_ik.setup(_skeleton, ArmIK.CANON_WRIST if _is_canonical else ArmIK.HANDS.soldier_wrist)
+	_ik.setup(_skeleton, {} if _is_canonical else ArmIK.HANDS.soldier_wrist)
 	_ik.place_gun = _place_gun
 	_apply_hand_fingers(gun.data.is_knife() or gun.data.pistol_grip if is_instance_valid(gun) and gun.data != null else false)
 	for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):

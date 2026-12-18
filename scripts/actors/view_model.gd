@@ -112,7 +112,7 @@ func _rebuild_arms(target_path: String) -> void:
 	_ik.elbows_from_pose = not _is_canonical_arms
 	_ik.max_shoulder_shift = 0.6
 	_skeleton.add_child(_ik)
-	_ik.setup(_skeleton, ArmIK.CANON_WRIST if _is_canonical_arms else {})
+	_ik.setup(_skeleton, {})
 	for mesh: MeshInstance3D in _arms.find_children("*", "MeshInstance3D", true, false):
 		mesh.extra_cull_margin = 4.0
 	_arms_materials = WeaponModel.prepare_first_person(_arms, maxf(_fov, Settings.viewmodel_vertical_fov()))

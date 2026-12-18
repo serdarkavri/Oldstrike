@@ -176,6 +176,31 @@ func set_canonical_fingers(left_curl: float, right_curl: float) -> void:
 				_skeleton.set_bone_pose_rotation(tidx, Quaternion(thumb_axis, curl * 0.55 * CURL_SHARE[k]))
 
 
+## Where the palm of a hand target sits, in the same space as the target.
+func palm_point(target: Transform3D, is_left: bool) -> Vector3:
+	var index := 1 if is_left else 0
+	if _sides.size() <= index:
+		return target.origin
+	var side: Dictionary = _sides[index]
+	var profile: Dictionary = side.profile
+	if profile.is_empty():
+		return target.origin
+	return target.origin + (target.basis.orthonormalized() * (side.fix as Basis)) * (profile["palm"] as Vector3)
+
+
+## Wrist target that puts the palm at `palm`, keeping the given wrist basis.
+func wrist_for_palm(palm: Vector3, wrist_basis: Basis, is_left: bool) -> Transform3D:
+	var index := 1 if is_left else 0
+	if _sides.size() <= index:
+		return Transform3D(wrist_basis, palm)
+	var side: Dictionary = _sides[index]
+	var profile: Dictionary = side.profile
+	if profile.is_empty():
+		return Transform3D(wrist_basis, palm)
+	var fix := side.fix as Basis
+	return Transform3D(wrist_basis, palm - (wrist_basis * fix) * (profile["palm"] as Vector3))
+
+
 func _process_modification_with_delta(_delta: float) -> void:
 	apply()
 
