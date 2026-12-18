@@ -384,7 +384,6 @@ func _solve(side: Dictionary, target_ref: Transform3D) -> void:
 	final.basis = final.basis.orthonormalized().slerp(wanted.orthonormalized(), weight)
 	_skeleton.set_bone_global_pose(side.hand, final)
 	if not profile.is_empty() and _debug_once:
-		_debug_once = false
 		print("DEBUG hand_global=", final, " wanted=", wanted)
 
 
