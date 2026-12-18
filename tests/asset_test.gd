@@ -123,7 +123,7 @@ func _test_view_model() -> void:
 		worst_palm = maxf(worst_palm, palm_off)
 		# The fingers have to point the same way as the authored Mixamo grip.
 		var finger := (view._ik.palm_position(false) - view._ik.wrist_position(false)).normalized()
-		var wanted := (view._ik.right_hand.basis.orthonormalized() * ArmIK.REF_FRAME["R"]["finger"]).normalized()
+		var wanted := (view._ik.right_hand.basis.orthonormalized() * ArmIK.REF_FRAME["R"]["palm"]).normalized()
 		var angle := rad_to_deg(finger.angle_to(wanted))
 		worst_angle = maxf(worst_angle, angle)
 		if not (view.aim_blend == 1.0 and err < 0.03 and sight_mm < 4.5 and palm_off < 8.0 and angle < 15.0):
