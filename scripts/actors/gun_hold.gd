@@ -44,8 +44,8 @@ static func support(gun: WeaponModel) -> Transform3D:
 	if gun.data.pistol_grip:
 		return HANDS.left_on_grip.translated(Vector3(0.016, -0.026, -0.018))
 	var base := (HANDS.clips.reload.left[0] as Transform3D).translated(gun.support_point - SUPPORT_POINT)
-	base.origin += Vector3(-0.008, -0.022, -0.015)
-	base.basis = Basis(Vector3.BACK, -0.18) * base.basis
+	base.origin += Vector3(-0.006, -0.022, -0.015)
+	base.basis = Basis(Vector3.BACK, -0.20) * base.basis
 	return base
 
 
