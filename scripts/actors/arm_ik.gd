@@ -192,7 +192,7 @@ func set_canonical_fingers(left_curl: float, right_curl: float, closed_right_ind
 			var local_axis := (thumb_parent.inverse() * hand_thumb_axis).normalized()
 			var delta_q := Quaternion(local_axis, curl * 0.55 * CURL_SHARE[k])
 			if k == 0:
-				delta_q = Quaternion(hand_tuck_axis, 0.7) * delta_q
+				delta_q = Quaternion(hand_tuck_axis, 1.00) * delta_q
 			_skeleton.set_bone_pose_rotation(tidx, delta_q * rest_b.get_rotation_quaternion())
 			thumb_parent = thumb_parent * rest_b
 

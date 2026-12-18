@@ -42,8 +42,11 @@ func work_bolt(gun: WeaponModel, amount: float) -> Transform3D:
 
 static func support(gun: WeaponModel) -> Transform3D:
 	if gun.data.pistol_grip:
-		return HANDS.left_on_grip.translated(Vector3(0.004, -0.022, -0.024))
-	return (HANDS.clips.reload.left[0] as Transform3D).translated(gun.support_point - SUPPORT_POINT)
+		return HANDS.left_on_grip.translated(Vector3(0.016, -0.026, -0.018))
+	var base := (HANDS.clips.reload.left[0] as Transform3D).translated(gun.support_point - SUPPORT_POINT)
+	base.origin += Vector3(-0.002, -0.017, -0.02)
+	base.basis = Basis(Vector3.BACK, -0.27) * base.basis
+	return base
 
 
 static func support_fingers(gun: WeaponModel) -> Dictionary:
