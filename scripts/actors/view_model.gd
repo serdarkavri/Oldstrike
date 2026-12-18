@@ -510,6 +510,7 @@ func _offhand_pose(normal: Transform3D) -> Transform3D:
 		if _knife != null:
 			_knife.transform = held * Transform3D(Basis(Vector3.RIGHT, 1.35), Vector3.ZERO)
 			_knife.visible = blend > 0.5
+			_anchor_knife(normal.interpolate_with(held * ArmIK.HANDS.left_on_grip, blend))
 		return normal.interpolate_with(held * ArmIK.HANDS.left_on_grip, blend)
 	var progress := 1.0 - _throw_left / THROW_TIME if _throw_left > 0.0 else 0.0
 	var lob := smoothstep(0.0, 0.45, progress)
