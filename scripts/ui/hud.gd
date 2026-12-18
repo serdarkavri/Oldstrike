@@ -600,7 +600,7 @@ func _build_top() -> void:
 	UI.place(_frame, _fps, Control.PRESET_TOP_RIGHT, Vector2(-76, 18))
 	_streaks.controller = controller
 	_streaks.player = player
-	UI.place(_frame, _streaks, Control.PRESET_CENTER_RIGHT, Vector2(-14, 0))
+	UI.place(_frame, _streaks, Control.PRESET_TOP_RIGHT, Vector2(-14, 118))
 
 
 func _build_bottom() -> void:

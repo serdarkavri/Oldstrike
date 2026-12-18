@@ -365,9 +365,8 @@ func _pose(gun_at: Transform3D) -> void:
 	if gun.data.is_knife():
 		left = Transform3D(Basis.from_euler(Vector3(0.75, -0.5, -0.5)), Vector3(-0.17, -0.235, -0.33)) * ArmIK.HANDS.left_on_grip
 		_hold.fingers = ArmIK.HANDS.left_on_grip_fingers
-		_anchor_knife(left)
 	gun.transform = gun_at
-	gun.visible = _task_blend < 0.7
+	gun.visible = _task_blend < 0.7 and maxf(_cock_blend, _throw_left / THROW_TIME) < 0.65
 	right = gun_at * right
 	left = _offhand_pose(left)
 	_bomb.visible = task == Task.PLANT and _task_blend > 0.25
@@ -386,17 +385,19 @@ func _pose(gun_at: Transform3D) -> void:
 				_skeleton.set_bone_pose_position(index, rest.origin)
 				_skeleton.set_bone_pose_rotation(index, rest.basis.get_rotation_quaternion())
 				_skeleton.set_bone_pose_scale(index, Vector3.ONE)
-	var left_curl := 1.05 if gun.data.pistol_grip else 0.95
-	var right_curl := 1.15
+	var left_curl := 3.1 if gun.data.pistol_grip else 2.65
+	var right_curl := 3.35
 	if _reload_left > 0.0:
 		var reload_p := 1.0 - _reload_left / _reload_total
 		var curl_pulse := maxf(1.0 - absf(reload_p - 0.5) / 0.35, 0.0)
-		left_curl = lerpf(0.78, 1.12, curl_pulse)
+		left_curl = lerpf(2.2, 3.3, curl_pulse)
+	if _cock_blend > 0.1 or _throw_left > 0.0:
+		left_curl = 3.5
 	if gun.data.is_knife():
-		left_curl = 0.95
-		right_curl = 1.3
+		left_curl = 2.8
+		right_curl = 3.9
 	if _is_canonical_arms:
-		_ik.set_canonical_fingers(left_curl, right_curl)
+		_ik.set_canonical_fingers(left_curl, right_curl, gun.data.is_knife())
 	else:
 		_ik.set_fingers(_hold.fingers)
 		_ik.set_right_fist(gun.data.is_knife())
@@ -517,6 +518,6 @@ func _offhand_pose(normal: Transform3D) -> Transform3D:
 	var held := Transform3D(Basis.from_euler(Vector3(1.1 - lob * 1.3, 0.1, 0.4)),
 		Vector3(-0.19, -0.125, -0.39).lerp(Vector3(-0.08, -0.04, -0.6), lob))
 	var blend := (1.0 - smoothstep(0.55, 1.0, progress)) if _throw_left > 0.0 else smoothstep(0.0, 1.0, _cock_blend)
-	_grenades[_grenade].transform = held.translated_local(Vector3(0, 0.02, -0.02))
+	_grenades[_grenade].transform = Transform3D(held.basis, palm + Vector3(0.025, 0.01, -0.015))
 	_grenades[_grenade].visible = blend > 0.4 and progress < 0.35
 	return normal.interpolate_with(held * ArmIK.HANDS.left_on_grip, blend)
