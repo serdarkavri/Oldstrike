@@ -55,6 +55,7 @@ var _spine: Array[int] = []
 var _world_scale := 1.0
 var _solved_targets: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var _debug_once := true
+var _debug2 := true
 
 
 func setup(skeleton: Skeleton3D, wrist_fix: Dictionary = {}) -> void:
