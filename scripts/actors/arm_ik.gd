@@ -176,6 +176,23 @@ func set_canonical_fingers(left_curl: float, right_curl: float) -> void:
 				_skeleton.set_bone_pose_rotation(tidx, Quaternion(thumb_axis, curl * 0.55 * CURL_SHARE[k]))
 
 
+## Real palm point of a solved hand, in the space of the reference root.
+func palm_position(is_left: bool) -> Vector3:
+	if _skeleton == null or _sides.size() < 2:
+		return Vector3.ZERO
+	var prefix := "Left" if is_left else "Right"
+	var knuckles := Vector3.ZERO
+	var count := 0
+	for name: String in ["Index1", "Middle1", "Ring1", "Pinky1"]:
+		var idx := _skeleton.find_bone(prefix + "Hand" + name)
+		if idx >= 0:
+			knuckles += _skeleton.get_bone_global_pose(idx).origin
+			count += 1
+	if count == 0:
+		return Vector3.ZERO
+	return _skeleton_to_ref() * (knuckles / float(count))
+
+
 ## Where the palm of a hand target sits, in the same space as the target.
 func palm_point(target: Transform3D, is_left: bool) -> Vector3:
 	var index := 1 if is_left else 0

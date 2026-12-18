@@ -116,8 +116,10 @@ func _test_view_model() -> void:
 			continue
 		var sight := view.gun.transform * view.gun.sight_point
 		var sight_mm := Vector2(sight.x, sight.y).length() * 1000.0
-		if not (view.aim_blend == 1.0 and err < 0.03 and sight_mm < 4.5):
-			bad_weapons.append("%s(err=%.1fcm,sight=%.1fmm)" % [data.id, err * 100.0, sight_mm])
+		# The palm has to sit on the grip, not only the wrist bone near it.
+		var palm_off := view._ik.palm_position(false).distance_to(view.gun.transform.origin) * 100.0
+		if not (view.aim_blend == 1.0 and err < 0.03 and sight_mm < 4.5 and palm_off < 8.0):
+			bad_weapons.append("%s(err=%.1fcm,sight=%.1fmm,palm=%.1fcm)" % [data.id, err * 100.0, sight_mm, palm_off])
 	_check(bad_weapons.is_empty(), "all %d weapons fit 1st-person hands & sights %s" % [Game.WEAPONS.size(), bad_weapons])
 
 	# Verify left-handed mirror mode doesn't corrupt IK.
