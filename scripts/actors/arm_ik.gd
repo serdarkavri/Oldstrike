@@ -64,16 +64,59 @@ func setup(skeleton: Skeleton3D, wrist_fix: Dictionary = {}) -> void:
 		var idx := skeleton.find_bone(bone)
 		if idx >= 0:
 			_spine.append(idx)
+	_update_scale()
 	for side: String in ["Right", "Left"]:
+		var key := side.substr(0, 1)
+		var profile := _measure_hand(side, key)
+		var fix: Basis = profile["fix"] if not profile.is_empty() else wrist_fix.get(key, Basis.IDENTITY)
 		_sides.append({
 			"upper": skeleton.find_bone(side + "Arm"),
 			"lower": skeleton.find_bone(side + "ForeArm"),
 			"hand": skeleton.find_bone(side + "Hand"),
-			"fix": wrist_fix.get(side[0], Basis.IDENTITY),
+			"fix": fix,
+			"key": key,
+			"profile": profile,
 			"outward": 1.0 if side == "Right" else -1.0,
 			"is_left": side == "Left",
 		})
-	_update_scale()
+
+
+## Reads the hand frame of a canonical agent arm rig from its rest pose: the
+## finger direction, the palm normal, the curl axis and the palm point. The
+## Mixamo rigs have four finger joints and keep their own wrist correction.
+func _measure_hand(side: String, key: String) -> Dictionary:
+	if _skeleton == null or _skeleton.find_bone(side + "HandIndex4") >= 0:
+		return {}
+	var hand := _skeleton.find_bone(side + "Hand")
+	var middle := _skeleton.find_bone(side + "HandMiddle1")
+	var thumb := _skeleton.find_bone(side + "HandThumb1")
+	if hand < 0 or middle < 0 or thumb < 0:
+		return {}
+	var to_local := _skeleton.get_bone_rest(hand).basis.inverse()
+	var finger := (to_local * _skeleton.get_bone_rest(middle).origin).normalized()
+	var thumb_dir := (to_local * _skeleton.get_bone_rest(thumb).origin).normalized()
+	var normal := finger.cross(thumb_dir).normalized()
+	var knuckles := Vector3.ZERO
+	var count := 0
+	for name: String in ["Index1", "Middle1", "Ring1", "Pinky1"]:
+		var idx := _skeleton.find_bone(side + "Hand" + name)
+		if idx >= 0:
+			knuckles += to_local * _skeleton.get_bone_rest(idx).origin
+			count += 1
+	if count == 0:
+		return {}
+	knuckles /= float(count)
+	var ref: Dictionary = REF_FRAME[key]
+	var source := Basis(finger, normal, finger.cross(normal))
+	var target := Basis(ref["finger"], ref["normal"], (ref["finger"] as Vector3).cross(ref["normal"]))
+	return {
+		"finger": finger,
+		"normal": normal,
+		"curl": normal.cross(finger).normalized(),
+		"thumb": -normal,
+		"palm": knuckles * _world_scale,
+		"fix": target * source.inverse(),
+	}
 
 
 func set_fingers(pose: Dictionary) -> void:
@@ -107,24 +150,30 @@ func set_right_fist(closed: bool) -> void:
 
 
 ## Curls the fingers of canonical first-person/third-person agent arm rigs.
+## The curl axis comes from the rig's own palm normal, so the fingers bend into
+## the palm instead of splaying sideways, and the curl is shared between the
+## three joints of a finger.
 func set_canonical_fingers(left_curl: float, right_curl: float) -> void:
 	if _skeleton == null:
 		return
-	for pair: Array in [["Left", left_curl, 1.0], ["Right", right_curl, -1.0]]:
+	for pair: Array in [["Left", left_curl, 1], ["Right", right_curl, 0]]:
 		var prefix: String = pair[0]
 		var curl: float = pair[1]
-		var sgn: float = pair[2]
-		var q := Quaternion(Vector3.BACK, sgn * curl)
-		var qt := Quaternion(Vector3.UP, -sgn * curl * 0.45) * Quaternion(Vector3.BACK, sgn * curl * 0.35)
+		var profile: Dictionary = _sides[pair[2]].profile
+		var axis: Vector3 = profile.get("curl", Vector3.BACK)
+		var thumb_axis: Vector3 = profile.get("thumb", Vector3.BACK)
 		for f: String in ["Index", "Middle", "Ring", "Pinky"]:
-			for k in [1, 2, 3]:
+			var amount := curl
+			if f == "Index" and prefix == "Right":
+				amount = curl * 0.6
+			for k in 3:
 				var idx := _skeleton.find_bone("%sHand%s%d" % [prefix, f, k])
 				if idx >= 0:
-					_skeleton.set_bone_pose_rotation(idx, q)
-		for k in [1, 2, 3]:
+					_skeleton.set_bone_pose_rotation(idx, Quaternion(axis, amount * CURL_SHARE[k]))
+		for k in 3:
 			var tidx := _skeleton.find_bone("%sHandThumb%d" % [prefix, k])
 			if tidx >= 0:
-				_skeleton.set_bone_pose_rotation(tidx, qt)
+				_skeleton.set_bone_pose_rotation(tidx, Quaternion(thumb_axis, curl * 0.55 * CURL_SHARE[k]))
 
 
 func _process_modification_with_delta(_delta: float) -> void:
