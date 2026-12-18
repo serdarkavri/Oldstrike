@@ -193,7 +193,16 @@ func palm_position(is_left: bool) -> Vector3:
 	return _skeleton_to_ref() * (knuckles / float(count))
 
 
+## Wrist bone of a solved hand, in the space of the reference root.
+func wrist_position(is_left: bool) -> Vector3:
+	if _skeleton == null or _sides.size() < 2:
+		return Vector3.ZERO
+	var index := 1 if is_left else 0
+	return _skeleton_to_ref() * _skeleton.get_bone_global_pose(_sides[index].hand).origin
+
+
 ## Where the palm of a hand target sits, in the same space as the target.
+func palm_point(target: Transform3D, is_left: bool) -> Vector3:
 	var index := 1 if is_left else 0
 	if _sides.size() <= index:
 		return target.origin
