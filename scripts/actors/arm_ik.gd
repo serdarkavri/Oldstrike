@@ -300,6 +300,9 @@ func _solve(side: Dictionary, target_ref: Transform3D) -> void:
 	if not profile.is_empty() and _debug_once:
 		_debug_once = false
 		print("DEBUG fix=", side.fix, " palm_local=", profile["palm"], " curl=", profile["curl"])
+		print("DEBUG target_ref.basis=", target_ref.basis, " wanted_ref=", wanted_ref)
+		print("DEBUG palm_predicted=", target_ref.origin + wanted_ref * (profile["palm"] as Vector3),
+				" target_origin=", target_ref.origin)
 	if not profile.is_empty():
 		var ref: Dictionary = REF_FRAME[side.key]
 		var palm_ref := target_ref.origin + target_ref.basis * (ref["palm"] as Vector3)
@@ -380,6 +383,9 @@ func _solve(side: Dictionary, target_ref: Transform3D) -> void:
 	var final := _skeleton.get_bone_global_pose(side.hand)
 	final.basis = final.basis.orthonormalized().slerp(wanted.orthonormalized(), weight)
 	_skeleton.set_bone_global_pose(side.hand, final)
+	if not profile.is_empty() and _debug_once:
+		_debug_once = false
+		print("DEBUG hand_global=", final, " wanted=", wanted)
 
 
 static func grip_pose(gun: WeaponModel) -> Transform3D:
