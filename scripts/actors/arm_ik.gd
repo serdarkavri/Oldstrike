@@ -194,7 +194,6 @@ func palm_position(is_left: bool) -> Vector3:
 
 
 ## Where the palm of a hand target sits, in the same space as the target.
-func palm_point(target: Transform3D, is_left: bool) -> Vector3:
 	var index := 1 if is_left else 0
 	if _sides.size() <= index:
 		return target.origin
