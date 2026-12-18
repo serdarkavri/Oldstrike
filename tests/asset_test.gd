@@ -106,6 +106,7 @@ func _test_view_model() -> void:
 	view.set_knife(Game.weapon(&"knife"))
 	var bad_weapons: Array[String] = []
 	var worst_palm := 0.0
+	var worst_angle := 0.0
 	for data in Game.WEAPONS:
 		view.set_weapon(data, true)
 		for i in 35:
