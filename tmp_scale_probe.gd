@@ -4,15 +4,13 @@ extends SceneTree
 func _init() -> void:
 	var packed := load("res://assets/characters/arms.glb") as PackedScene
 	var inst := packed.instantiate()
-	root.add_child(inst)
-	var skel := inst.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	print("arms.glb skeleton global scale: ", skel.global_transform.basis.get_scale())
-	print("arms.glb skeleton global origin: ", skel.global_transform.origin)
-	var hand := skel.find_bone("RightHand")
-	print("RightHand global rest: ", skel.get_bone_global_rest(hand))
-	var fore := skel.find_bone("RightForeArm")
-	print("RightForeArm global rest: ", skel.get_bone_global_rest(fore))
-	var index := skel.find_bone("RightHandIndex1")
-	print("RightHandIndex1 global rest: ", skel.get_bone_global_rest(index))
-	inst.queue_free()
+	_walk(inst, 0)
 	quit()
+
+
+func _walk(node: Node, depth: int) -> void:
+	if node is Node3D:
+		var n := node as Node3D
+		print("  ".repeat(depth), n.name, " scale=", n.scale, " pos=", n.position)
+	for child in node.get_children():
+		_walk(child, depth + 1)
