@@ -4,6 +4,14 @@
 
 **Bu klasörün içeriği tam sürüm:** 5 mod (Bomba İmha dahil), 27 silah, 10 perk, 4 bomba türü, 8 ajan (CT/T), 71 ayar, TR/EN arayüz, satın alma, ekipman, seri ödülleri, strikeold görselleri (ragdoll, kanonik ajan modelleri ve kollar) ve Rust çekirdeği. Sürüm 0.3.0 (kod 3), paket `org.strike.prototype.old`.
 
+## 18 Aralık — silah kavrama düzeltmesi (ilk şahıs ve botlar)
+- Şikâyet: telefonda silahı kavramıyor, parmaklar dışarı kayıyor, bıçak yumruktan kopuk duruyor (Screenshots klasöründeki 5 ekran görüntüsü).
+- **Kök neden:** kanonik ajan kollarının (Sketchfab) el çerçevesi, `hand_motion.res` ile yazılmış Mixamo (`arms.glb`) kollarının el çerçevesiyle uyuşmuyordu. `CANON_WRIST` elle tutulmuş bir dönüşümdu ve parmak kıvrımı her ekleme tam açıyla (toplam ~198°) uygulanıyordu; ayrıca sağ elin kıvrım yönü ters çıkıyordu.
+- **Çözüm:** `arm_ik.gd` artık her kanonik rigi kemik dinlenme pozundan ölçüyor (parmak yönü, avuç normali, kıvrım ekseni, avuç noktası) ve `REF_FRAME` (Mixamo `arms.glb` ölçümü) ile eşleştiriyor. Bilek hedefi avuç noktasına göre kaydırılıyor, parmak kıvrımı üç ekleme bölüştürülüyor ve eksen rigin kendi avuç normalinden geliyor.
+- Bıçak da avuca sabitlendi (`_anchor_knife`), artık yumruktan kopuk durmuyor.
+- `asset_test` artık avuç-grip mesafesini (5.5 cm) ve parmak yönünün Mixamo duruşuna uyumunu (15° eşiği) denetliyor. Eski `CANON_WRIST` ile bu test 37° sapmayı yakalıyor.
+- `asset_test` sızıntı kontrolü kararsızdı: ilk maç statik önbellekleri doldurduğu için nesne sayısı 80 sıçrayıp testi bozuyordu. Artık ilk maç ısınma turu, ölçüm dört maç sonrası.
+
 ## Durum (18 Aralık 2026, akşam)
 - Testler bu klasörde tekrar koştu: `asset_test` PASS (10 kontrol), `smoke_test` PASS (100 kontrol), hata yok.
 - Sebep: Termux'ta Rust kütüphanesi `~/.local/share/strike_rust/libstrike_rust.so` yolunda değildi; `StrikeCore` yüklenmediği için `Game` autoload'u bozuk kalıyordu. Dosya yerine konunca `Game` ve `Sfx` düzeldi.
