@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AgentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/agent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ct_swat"
+display_name = "Kaya"
+team = 0
+role = "ROLE_ASSAULT"
+model_path = "res://assets/characters/agents/ct_swat.glb"
+arms_path = "res://assets/characters/agents/arms_ct_gear.glb"
+model_scale = 1.0
+callsign = "SPECTRE-1"
+faction = "S.A.S."
+division = "22nd Special Air Service · Assault"
+gear_style = "sas_assault"
+preferred_weapon = &"ranger"
+portrait_id = &"ct_swat"
+accent_color = Color(0.24, 0.52, 0.84, 1)
+helmet_color = Color(0.14, 0.17, 0.22, 1)
+reference_url = "https://sketchfab.com/3d-models/swat-with-m4-d9f90f73acf34a2f938548384e6d3665"
+bio = "Point-man trained for rapid urban entry and room-clearing under respirator gear."
+uniform_color = Color(0.24, 0.36, 0.56, 1)
+sleeve_color = Color(0.76, 0.78, 0.82, 1)

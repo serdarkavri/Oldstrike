@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"vhs2"
+display_name = "VHS-2"
+kind = 3
+slot = 0
+buyer = 1
+price = 1950
+kill_reward = 300
+damage = 30.0
+headshot_multiplier = 4.0
+armour_ratio = 0.7
+falloff = 0.965
+pellets = 1
+max_range = 150.0
+automatic = true
+rounds_per_minute = 680.0
+magazine = 30
+reserve = 90
+reload_time = 2.8
+draw_time = 1.0
+hip_spread = 0.55
+aim_spread = 0.2
+move_spread = 3.4
+bloom = 0.085
+recoil = 0.62
+recoil_side = 0.32
+move_multiplier = 0.88
+aim_fov = 48.0
+model_path = "res://assets/weapons/vhs2.glb"
+grip = Vector2(0.366, -0.042)
+support = Vector2(0.56, 0.01)
+magazine_point = Vector2(0.25, -0.085)
+ejector = Vector2(0.22, 0.055)
+sight_height = 0.137
+muzzle = Vector2(0.74, 0.046)
+bolt_travel = 0.045
+shot_sounds = 2
+reload_sound = &"reload_rifle"

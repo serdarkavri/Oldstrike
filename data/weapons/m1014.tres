@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"m1014"
+display_name = "M1014"
+kind = 2
+slot = 0
+buyer = 0
+price = 2000
+kill_reward = 900
+damage = 19.0
+headshot_multiplier = 2.2
+armour_ratio = 0.8
+falloff = 0.74
+pellets = 7
+max_range = 45.0
+automatic = false
+rounds_per_minute = 180.0
+magazine = 7
+reserve = 32
+reload_time = 3.0
+draw_time = 0.9
+hip_spread = 3.2
+aim_spread = 2.7
+move_spread = 1.0
+bloom = 0.0
+recoil = 2.3
+recoil_side = 0.3
+move_multiplier = 0.86
+aim_fov = 58.0
+model_path = "res://assets/weapons/m1014.glb"
+grip = Vector2(0.286, -0.042)
+support = Vector2(0.62, 0.008)
+magazine_point = Vector2(0.43, 0.01)
+ejector = Vector2(0.47, 0.055)
+sight_height = 0.083
+muzzle = Vector2(0.98, 0.06)
+reload_style = 1
+aim_distance = 0.26
+shot_sounds = 2
+reload_sound = &"reload_shell"

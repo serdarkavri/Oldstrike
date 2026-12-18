@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"m9"
+display_name = "M9"
+kind = 0
+slot = 1
+buyer = 0
+price = 300
+kill_reward = 300
+damage = 33.0
+headshot_multiplier = 4.0
+armour_ratio = 0.55
+falloff = 0.89
+pellets = 1
+max_range = 80.0
+automatic = false
+rounds_per_minute = 400.0
+magazine = 15
+reserve = 60
+reload_time = 2.0
+draw_time = 0.8
+hip_spread = 0.7
+aim_spread = 0.3
+move_spread = 1.5
+bloom = 0.22
+recoil = 0.85
+recoil_side = 0.2
+move_multiplier = 0.96
+aim_fov = 58.0
+model_path = "res://assets/weapons/m9.glb"
+model_scale = 1.36
+grip = Vector2(0.03, -0.03)
+support = Vector2(0.036, -0.02)
+magazine_point = Vector2(0.035, -0.05)
+ejector = Vector2(0.085, 0.055)
+sight_height = 0.067
+muzzle = Vector2(0.217, 0.059)
+aim_distance = 0.4
+arms_drop = 0.16
+pistol_grip = true
+stock = false
+shot_sounds = 3
+reload_sound = &"reload_pistol"

@@ -1,0 +1,348 @@
+keys,tr,en
+MODE_BOMB,Bomba İmha,Bomb Defusal
+MODE_BOMB_ABOUT,"Raunt, para, kurma ve imha","Rounds, money, plant or defuse"
+MODE_TDM,Takım Ölüm Maçı,Team Deathmatch
+MODE_TDM_ABOUT,50 öldürmeye ilk ulaşan takım,First team to 50 kills
+MODE_FFA,Herkes Tek,Free for All
+MODE_FFA_ABOUT,"Takım yok, 25 öldürme","No teams, 25 kills"
+MODE_GUN_GAME,Silah Yarışı,Gun Game
+MODE_GUN_GAME_ABOUT,"Her öldürmede yeni silah, son adım bıçak","A new gun per kill, knife at the end"
+MODE_CONQUEST,Bölge Kontrolü,Conquest
+MODE_CONQUEST_ABOUT,"A, B ve C noktalarını elde tut","Hold points A, B and C"
+PERK_NONE,Yok,None
+PERK_NONE_ABOUT,Ek özellik yok,No extra ability
+PERK_QUICK_HANDS,Hızlı Eller,Quick Hands
+PERK_QUICK_HANDS_ABOUT,Daha hızlı şarjör değiştirir,Reloads faster
+PERK_LIGHT_FOOT,Hafif Ayak,Light Foot
+PERK_LIGHT_FOOT_ABOUT,Daha hızlı koşar,Runs faster
+PERK_KEVLAR,Kevlar,Kevlar
+PERK_KEVLAR_ABOUT,Gelen hasar %15 azalır,Takes 15% less damage
+PERK_SCAVENGER,Yağmacı,Scavenger
+PERK_SCAVENGER_ABOUT,Öldürdükçe mermi kazanır,Kills bring ammunition
+EASY,Kolay,Easy
+NORMAL,Normal,Normal
+HARD,Zor,Hard
+EXPERT,Uzman,Expert
+KIND_PISTOL,Tabanca,Pistol
+KIND_SMG,Hafif Makineli,SMG
+KIND_SHOTGUN,Pompalı,Shotgun
+KIND_RIFLE,Tüfek,Rifle
+KIND_SNIPER,Keskin Nişancı,Sniper
+KIND_MG,Makineli,Machine Gun
+KIND_KNIFE,Bıçak,Knife
+KIND_HEAVY,Ağır,Heavy
+KIND_GEAR,Ekipman,Equipment
+RANK_0,Acemi Er,Recruit
+RANK_1,Er,Private
+RANK_2,Onbaşı,Corporal
+RANK_3,Çavuş,Sergeant
+RANK_4,Üstçavuş,Staff Sergeant
+RANK_5,Asteğmen,Ensign
+RANK_6,Teğmen,Lieutenant
+RANK_7,Yüzbaşı,Captain
+RANK_8,Binbaşı,Major
+RANK_9,Albay,Colonel
+TEAM_CT,Anti-Terörist,Counter-Terrorists
+TEAM_T,Terörist,Terrorists
+REWARD_KILL,Öldürme,Kill
+REWARD_HEADSHOT,Kafadan,Headshot
+REWARD_ASSIST,Asist,Assist
+REWARD_DOUBLE,İkili öldürme,Double kill
+REWARD_TRIPLE,Üçlü öldürme,Triple kill
+REWARD_MULTI,Seri öldürme,Multi kill
+REWARD_CAPTURE,Nokta alındı,Point captured
+REWARD_PLANT,Bomba kuruldu,Bomb planted
+REWARD_DEFUSE,Bomba imha edildi,Bomb defused
+UAV_READY,Radar taraması hazır,Radar sweep ready
+UAV_ONLINE,Radar taraması,Radar sweep
+AIRSTRIKE_READY,Hava saldırısı hazır,Airstrike ready
+AIRSTRIKE_INBOUND,Hava saldırısı geliyor,Airstrike inbound
+DRAW,Berabere,Draw
+TEAM_WINS,%s kazandı,%s win
+PLAYER_WINS,%s kazandı,%s wins
+YOU_WIN,Kazandın,You win
+YOU,Sen,You
+ROUND_TIME,Süre doldu,Time ran out
+ROUND_KILLS,Karşı takım yok edildi,The other side was eliminated
+ROUND_EXPLODED,Hedef patlatıldı,The target was destroyed
+ROUND_DEFUSED,Bomba imha edildi,The bomb was defused
+ROUND_HERO,Rauntun oyuncusu: %s,Player of the round: %s
+ROUND_NUMBER,Raunt %d,Round %d
+SIDES_CHANGED,Taraflar değişti,Sides changed
+NOW_PLAYING,Artık %s takımındasın,You now play as %s
+FIRST_TO,%d sayıya ulaşan kazanır,First to %d wins
+PROMPT_PLANT,Bombayı kur (basılı tut),Plant the bomb (hold)
+PROMPT_DEFUSE,Bombayı imha et (basılı tut),Defuse the bomb (hold)
+PROMPT_PICK_UP,%s al,Pick up %s
+GRENADE_FRAG,El Bombası,HE Grenade
+GRENADE_FLASH,Flaş,Flashbang
+GRENADE_SMOKE,Sis,Smoke
+GRENADE_FIRE,Molotof,Molotov
+GEAR_VEST,Yelek,Kevlar Vest
+GEAR_HELMET,Yelek + Kask,Vest + Helmet
+GEAR_KIT,İmha Kiti,Defuse Kit
+ROLE_ASSAULT,Taarruz,Assault
+ROLE_OPERATOR,Operatör,Operator
+ROLE_BREACHER,Kapı Kırıcı,Breacher
+ROLE_RECON,Keşif,Recon
+ROLE_INFILTRATOR,Sızıcı,Infiltrator
+ROLE_ENFORCER,Tetikçi,Enforcer
+ROLE_MERCENARY,Paralı Asker,Mercenary
+ROLE_INSURGENT,İsyancı,Insurgent
+RELOADING,Dolduruluyor,Reloading
+RESPAWN_IN,%d saniye sonra dönüyorsun,Respawn in %d
+HAVE_KIT,İmha kiti var,Defuse kit
+HAVE_BOMB,Bomba sende,You carry the bomb
+BUY_HINT,[%s]  Satın al,[%s]  Buy
+LADDER_STEP,Basamak %d / %d,Step %d / %d
+FFA_STATE,Sen %d   Lider %d   Hedef %d,You %d   Leader %d   Target %d
+KILLED_BY,%s seni öldürdü,Killed by %s
+KILLER_LEFT,Kalan canı: %d,Health left: %d
+SPECTATING,İzleniyor,Spectating
+PAUSED,Duraklatıldı,Paused
+RESUME,Devam et,Resume
+SETTINGS,Ayarlar,Settings
+LEAVE_MATCH,Maçtan çık,Leave match
+PLAY_AGAIN,Tekrar oyna,Play again
+PLAY,Oyna,Play
+NAV_PLAY,Oyna,Play
+NAV_LOADOUT,Silahlar,Loadout
+NAV_AGENTS,Karakterler,Agents
+NAV_PROFILE,Profil,Profile
+SIDE,Taraf,Side
+RANDOM,Rastgele,Random
+PLAYERS,Oyuncu sayısı,Players
+BOTS,Bot sayısı,Bots
+DIFFICULTY,Bot zorluğu,Bot difficulty
+ROUNDS_TO_WIN,Kazanmak için raunt,Rounds to win
+PRIMARY,Birincil,Primary
+SECONDARY,İkincil,Secondary
+KNIFE,Bıçak,Knife
+PERK,Yetenek,Perk
+KNIFE_ABOUT,Arkadan saplama çok daha fazla hasar verir,Far more damage from behind
+STAT_DAMAGE,Hasar,Damage
+STAT_ARMOUR,Zırh delme,Armour piercing
+STAT_RATE,Atış hızı,Rate of fire
+STAT_ACCURACY,İsabet,Accuracy
+STAT_CONTROL,Sekme kontrolü,Recoil control
+STAT_MOBILITY,Hareket,Mobility
+STAT_MAGAZINE,Şarjör,Magazine
+STAT_RELOAD,Doldurma,Reload
+ONLY_FOR,Sadece %s,%s only
+LOADOUT_NOTE,Bomba İmha modunda silahlar maç içinde parayla alınır. Diğer modlarda bu seçimle başlarsın.,In Bomb Defusal guns are bought during the match. Other modes start with this choice.
+PLAYER_NAME,Oyuncu adı,Player name
+LEVEL_STATE,Seviye %d   ·   %d / %d puan,Level %d   ·   %d / %d points
+CAREER_MATCHES,Maç,Matches
+CAREER_WINS,Galibiyet,Wins
+CAREER_KILLS,Öldürme,Kills
+CAREER_DEATHS,Ölüm,Deaths
+CAREER_RATIO,Öldürme / ölüm,Kills per death
+CAREER_HEADSHOTS,Kafadan vuruş,Headshots
+CAREER_PLANTED,Kurulan bomba,Bombs planted
+CAREER_DEFUSED,İmha edilen bomba,Bombs defused
+CAREER_FAVOURITE,Gözde silah,Favourite weapon
+BUY_TITLE,Satın Al,Buy Menu
+CHOOSE_WEAPONS,Silah Seç,Choose Weapons
+AUTO_BUY,Otomatik al,Auto-buy
+CLOSE,Kapat,Close
+NEXT_SPAWN,Sonraki doğuşta geçerli,Used from the next spawn
+CHOSEN,Seçili,Chosen
+OWNED,Sende var,Owned
+BOARD_NAME,Oyuncu,Player
+BOARD_KILLS,Leş,K
+BOARD_DEATHS,Ölüm,D
+BOARD_ASSISTS,Asist,A
+BOARD_HEADSHOTS,Kafa,HS
+BOARD_SCORE,Puan,Score
+RESET_PAGE,Bu sayfayı sıfırla,Reset this page
+RESET,Sıfırla,Reset
+SAVE,Kaydet,Save
+DONE,Tamam,Done
+PREVIEW,Önizleme,Preview
+FOV_NOTE,"Görüş açısı 16:9 ekrandaki yatay açıdır. 106 değeri CS'deki 90'a, 68 silah açısı da CS'deki 68'e karşılık gelir.","The field of view is the horizontal angle on a 16:9 screen. 106 equals 90 in CS, and 68 for the gun equals 68 there."
+KEYS,Tuşlar,Keys
+PRESS_KEY,Tuşa bas…,Press a key…
+EDIT_LAYOUT,Düğme yerlerini düzenle,Edit button layout
+LAYOUT_HINT,"Düğmeyi sürükleyerek taşı, boyutu çubukla değiştir","Drag a button to move it, use the slider for its size"
+COPY_CODE,Kodu kopyala,Copy code
+USE_CODE,Kodu uygula,Use code
+COPIED,Kopyalandı,Copied
+CODE_OK,Nişangah yüklendi,Crosshair loaded
+CODE_BAD,Geçersiz kod,Invalid code
+CODE_NOTE,Kodu arkadaşına gönder. Gelen kodu kutuya yapıştırıp uygula.,"Send the code to a friend, or paste one into the box and use it."
+PAGE_CONTROLS,Kontroller,Controls
+PAGE_TOUCH,Dokunmatik,Touch
+PAGE_CAMERA,Görüş açısı,Field of view
+PAGE_CROSSHAIR,Nişangah,Crosshair
+PAGE_HUD,Ekran bilgileri,HUD
+PAGE_VIDEO,Görüntü,Video
+PAGE_AUDIO,Ses,Audio
+PAGE_GAME,Oyun,Game
+ON,Açık,On
+OFF,Kapalı,Off
+LOW,Düşük,Low
+MEDIUM,Orta,Medium
+HIGH,Yüksek,High
+CUSTOM,Özel,Custom
+UNLIMITED,Sınırsız,Unlimited
+GREEN,Yeşil,Green
+CYAN,Camgöbeği,Cyan
+YELLOW,Sarı,Yellow
+RED,Kırmızı,Red
+WHITE,Beyaz,White
+PINK,Pembe,Pink
+TEAM_COLOR,Takım rengi,Team colour
+CROSS_STATIC,Sabit,Static
+CROSS_DYNAMIC,Hareketli,Dynamic
+CROSS_OFF,Kapalı,Off
+RIGHT_HAND,Sağ,Right
+LEFT_HAND,Sol,Left
+GYRO_AIM,Nişan alırken,While aiming
+GYRO_ALWAYS,Her zaman,Always
+LANG_AUTO,Otomatik,Automatic
+OPT_SENSITIVITY,Fare hassasiyeti,Mouse sensitivity
+OPT_ZOOM_SENSITIVITY,Nişan alma hassasiyeti,Aiming sensitivity
+OPT_SCOPE_SENSITIVITY,Dürbün hassasiyeti,Scope sensitivity
+OPT_VERTICAL_RATIO,Dikey oran,Vertical ratio
+OPT_INVERT_Y,Dikey ekseni ters çevir,Invert vertical axis
+OPT_AIM_TOGGLE,Nişan: bas-bırak,Toggle aim
+OPT_CROUCH_TOGGLE,Çömelme: bas-bırak,Toggle crouch
+OPT_WALK_TOGGLE,Yürüme: bas-bırak,Toggle walk
+OPT_AUTO_RELOAD,Boşalınca otomatik doldur,Reload when empty
+OPT_TOUCH_SENSITIVITY,Bakış hassasiyeti,Look sensitivity
+OPT_TOUCH_ZOOM_SENSITIVITY,Nişan alma hassasiyeti,Aiming sensitivity
+OPT_TOUCH_SCOPE_SENSITIVITY,Dürbün hassasiyeti,Scope sensitivity
+OPT_TOUCH_ACCELERATION,Hızlanma,Acceleration
+OPT_AIM_ASSIST,Nişan yardımı,Aim assist
+OPT_AUTO_FIRE,Otomatik ateş,Auto fire
+OPT_FIRE_DRAG,Ateş ederken sürükleyip nişan al,Drag the fire button to aim
+OPT_SECOND_FIRE,Solda ikinci ateş düğmesi,Second fire button on the left
+OPT_FLOATING_STICK,Serbest hareket çubuğu,Floating stick
+OPT_BUTTON_SCALE,Düğme boyutu,Button size
+OPT_BUTTON_OPACITY,Düğme görünürlüğü,Button opacity
+OPT_GYRO,Jiroskopla nişan,Gyroscope aiming
+OPT_GYRO_SENSITIVITY,Jiroskop hassasiyeti,Gyroscope sensitivity
+OPT_FOV,Görüş açısı (FOV),Field of view (FOV)
+OPT_VIEWMODEL_FOV,Silah görüş açısı,Gun field of view
+OPT_VIEWMODEL_X,Silah konumu: sağ / sol,Gun position: left / right
+OPT_VIEWMODEL_Y,Silah konumu: yukarı / aşağı,Gun position: up / down
+OPT_VIEWMODEL_Z,Silah konumu: ileri / geri,Gun position: near / far
+OPT_LEFT_HANDED,Silahı tutan el,Gun hand
+OPT_VIEW_BOB,Yürüme sallantısı,View bobbing
+OPT_CAMERA_SHAKE,Kamera sarsıntısı,Camera shake
+OPT_CROSSHAIR_STYLE,Tür,Style
+OPT_CROSSHAIR_COLOR,Renk,Colour
+OPT_CROSSHAIR_RED,Özel renk: kırmızı,Custom colour: red
+OPT_CROSSHAIR_GREEN,Özel renk: yeşil,Custom colour: green
+OPT_CROSSHAIR_BLUE,Özel renk: mavi,Custom colour: blue
+OPT_CROSSHAIR_ALPHA,Opaklık,Opacity
+OPT_CROSSHAIR_SIZE,Uzunluk,Length
+OPT_CROSSHAIR_THICKNESS,Kalınlık,Thickness
+OPT_CROSSHAIR_GAP,Boşluk,Gap
+OPT_CROSSHAIR_DOT,Orta nokta,Centre dot
+OPT_CROSSHAIR_TEE,T biçimi (üst çizgi yok),T shape (no top line)
+OPT_CROSSHAIR_OUTLINE,Kenar çizgisi,Outline
+OPT_CROSSHAIR_RECOIL,Sekmeyi takip et,Follow recoil
+OPT_CROSSHAIR_ENEMY_RED,Düşmanın üstünde kırmızı,Red on enemies
+OPT_SCOPE_LINE,Dürbün çizgisi,Scope line
+OPT_HUD_SCALE,Boyut,Size
+OPT_HUD_COLOR,Renk,Colour
+OPT_RADAR_SIZE,Radar boyutu,Radar size
+OPT_RADAR_ZOOM,Radar yakınlığı,Radar zoom
+OPT_RADAR_ROTATE,Radar oyuncuyla dönsün,Rotate the radar
+OPT_HIT_MARKER,İsabet işareti,Hit marker
+OPT_DAMAGE_NUMBERS,Hasar sayıları,Damage numbers
+OPT_TEAMMATE_NAMES,Takım arkadaşı isimleri,Teammate names
+OPT_SHOW_FPS,FPS sayacı,FPS counter
+OPT_QUALITY,Hazır kalite ayarı,Quality preset
+OPT_RENDER_SCALE,Çözünürlük ölçeği,Render scale
+OPT_SHADOWS,Gölgeler,Shadows
+OPT_MSAA,Kenar yumuşatma (MSAA),Anti-aliasing (MSAA)
+OPT_EFFECTS,Efekt ayrıntısı,Effect detail
+OPT_FPS_CAP,FPS sınırı,FPS limit
+OPT_BRIGHTNESS,Parlaklık,Brightness
+OPT_CONTRAST,Kontrast,Contrast
+OPT_SATURATION,Renk canlılığı,Saturation
+OPT_VOLUME,Ana ses,Master volume
+OPT_EFFECTS_VOLUME,Oyun sesleri,Game sounds
+OPT_INTERFACE_VOLUME,Arayüz sesleri,Interface sounds
+OPT_AMBIENCE_VOLUME,Ortam sesi,Ambience
+OPT_HIT_SOUND,İsabet sesi,Hit sound
+OPT_LANGUAGE,Dil,Language
+OPT_BLOOD,Kan efekti,Blood
+OPT_TRACERS,Mermi izleri,Tracers
+ACT_MOVE_FORWARD,İleri,Forward
+ACT_MOVE_BACK,Geri,Back
+ACT_MOVE_LEFT,Sola,Left
+ACT_MOVE_RIGHT,Sağa,Right
+ACT_JUMP,Zıpla,Jump
+ACT_CROUCH,Çömel,Crouch
+ACT_SPRINT,Depar / Kay,Sprint / Slide
+ACT_WALK,Sessiz yürü,Walk
+ACT_FIRE,Ateş,Fire
+ACT_AIM,Nişan al / ağır bıçak,Aim / heavy knife
+ACT_RELOAD,Şarjör değiştir,Reload
+ACT_USE,Kullan / al,Use / pick up
+ACT_WEAPON_1,Birincil silah,Primary weapon
+ACT_WEAPON_2,Tabanca,Pistol
+ACT_WEAPON_3,Bıçak,Knife
+ACT_SWITCH_WEAPON,Sonraki silah,Next weapon
+ACT_LAST_WEAPON,Önceki silaha dön,Last weapon
+ACT_GRENADE,Bomba at,Throw grenade
+ACT_NEXT_GRENADE,Bomba türü değiştir,Change grenade
+ACT_MELEE,Hızlı bıçak,Quick knife
+ACT_INSPECT,Silahı incele,Inspect weapon
+ACT_BUY,Satın alma menüsü,Buy menu
+ACT_KILLSTREAK,Seri ödülü,Killstreak reward
+ACT_SCOREBOARD,Skor tablosu,Scoreboard
+ACT_PAUSE,Menü,Menu
+MOUSE_LEFT,Sol fare tuşu,Left mouse button
+MOUSE_RIGHT,Sağ fare tuşu,Right mouse button
+MOUSE_MIDDLE,Orta fare tuşu,Middle mouse button
+WHEEL_UP,Tekerlek yukarı,Wheel up
+WHEEL_DOWN,Tekerlek aşağı,Wheel down
+MOUSE_BUTTON,Fare tuşu,Mouse button
+HARDCORE,Hardcore (60 HP),Hardcore (60 HP)
+PERK_ACCELERATE,Hızlandır,Accelerate
+PERK_ACCELERATE_ABOUT,Killstreak eşiklerini 1 düşürür,Lowers all killstreak thresholds by 1
+PERK_RAPID_HEAL,Hızlı İyileşme,Rapid Heal
+PERK_RAPID_HEAL_ABOUT,Can 2.5 sn sonra hızla yenilenir,Health regenerates after 2.5 s at +65% speed
+PERK_EXTENDED_MAG,Geniş Şarjör,Extended Mag
+PERK_EXTENDED_MAG_ABOUT,Şarjör kapasitesini %35 artırır,Increases magazine capacity by 35%
+PERK_FMJ,FMJ Zırh Delici,FMJ Penetration
+PERK_FMJ_ABOUT,İnce duvar ve siperlerden mermi geçirir,Bullets penetrate thin walls and cover
+PERK_UNDETECTABLE,Hayalet,Undetectable
+PERK_UNDETECTABLE_ABOUT,Düşman UAV ve Gelişmiş UAV radarında görünmez,Hidden from enemy UAV and Advanced UAV
+ATT_OPTIC,Optik,Optic
+ATT_BARREL,Namlu,Barrel
+ATT_LASER,Lazer,Laser
+ATT_NONE,Standart,Standard
+ATT_RED_DOT,Kırmızı Nokta,Red Dot
+ATT_HOLO,Holografik,Holo Sight
+ATT_ACOG,ACOG 2.2x,ACOG 2.2x
+ATT_SILENCER,Susturucu,Silencer
+ATT_BRAKE,Namlu Freni,Muzzle Brake
+ATT_LASER_GREEN,Yeşil Lazer,Green Laser
+ATT_LASER_RED,Kırmızı Lazer,Red Laser
+STREAK_UAV,UAV,UAV
+STREAK_CUAV,Karşı UAV,Counter UAV
+STREAK_AUAV,Gelişmiş UAV,Advanced UAV
+STREAK_HASTE,Hız Patlaması,Haste
+STREAK_SUPER,Süper Asker,Super Soldier
+STREAK_NUKE,Nükleer,Tactical Nuke
+CUAV_READY,KARŞI UAV HAZIR,COUNTER UAV READY
+AUAV_READY,GELİŞMİŞ UAV HAZIR,ADVANCED UAV READY
+HASTE_READY,HIZ PATLAMASI HAZIR,HASTE READY
+SUPER_READY,SÜPER ASKER HAZIR,SUPER SOLDIER READY
+NUKE_READY,NÜKLEER HAZIR,TACTICAL NUKE READY
+CUAV_ONLINE,KARŞI UAV AKTİF,COUNTER UAV ACTIVE
+AUAV_ONLINE,GELİŞMİŞ UAV AKTİF,ADVANCED UAV ACTIVE
+HASTE_ONLINE,HIZ PATLAMASI AKTİF,HASTE ACTIVE
+SUPER_ONLINE,SÜPER ASKER AKTİF,SUPER SOLDIER ACTIVE
+NUKE_INBOUND,NÜKLEER PATLAMA!,TACTICAL NUKE INBOUND!
+NO_SIGNAL,SİNYAL YOK,NO SIGNAL
+REWARD_FIRST_BLOOD,İLK KAN,FIRST BLOOD
+REWARD_PAYBACK,İNTİKAM,PAYBACK
+REWARD_SAVIOR,KURTARICI,SAVIOR
+REWARD_LONGSHOT,UZUN MESAFE,LONGSHOT
+EVENT_USED_STREAK,%s %s kullandı,%s used %s

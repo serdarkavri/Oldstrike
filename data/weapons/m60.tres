@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"m60"
+display_name = "M60"
+kind = 5
+slot = 0
+buyer = 2
+price = 4200
+kill_reward = 300
+damage = 35.0
+headshot_multiplier = 4.0
+armour_ratio = 0.8
+falloff = 0.97
+pellets = 1
+max_range = 150.0
+automatic = true
+rounds_per_minute = 560.0
+magazine = 80
+reserve = 160
+reload_time = 4.8
+draw_time = 1.2
+hip_spread = 1.3
+aim_spread = 0.5
+move_spread = 4.5
+bloom = 0.06
+recoil = 0.85
+recoil_side = 0.5
+move_multiplier = 0.78
+aim_fov = 50.0
+model_path = "res://assets/weapons/m60.glb"
+grip = Vector2(0.294, -0.064)
+support = Vector2(0.59, -0.035)
+magazine_point = Vector2(0.37, -0.07)
+ejector = Vector2(0.4, 0.05)
+muzzle = Vector2(1.08, 0.038)
+sight_height = 0.122
+shot_sounds = 3
+reload_sound = &"reload_rifle"
+hip_offset = Vector3(0.015, -0.03, -0.03)
+arms_drop = 0.04

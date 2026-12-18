@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"m4a1"
+display_name = "M4A1"
+kind = 3
+slot = 0
+buyer = 1
+price = 2900
+kill_reward = 300
+damage = 33.0
+headshot_multiplier = 4.0
+armour_ratio = 0.7
+falloff = 0.97
+pellets = 1
+max_range = 150.0
+automatic = true
+rounds_per_minute = 680.0
+magazine = 30
+reserve = 90
+reload_time = 2.5
+draw_time = 1.0
+hip_spread = 0.5
+aim_spread = 0.17
+move_spread = 3.4
+bloom = 0.085
+recoil = 0.68
+recoil_side = 0.3
+move_multiplier = 0.9
+aim_fov = 48.0
+model_path = "res://assets/weapons/m4a1.glb"
+grip = Vector2(0.268, -0.045)
+support = Vector2(0.55, 0.037)
+magazine_point = Vector2(0.425, -0.07)
+ejector = Vector2(0.385, 0.06)
+muzzle = Vector2(0.865, 0.065)
+bolt_travel = 0.062
+sight_height = 0.135
+shot_sounds = 2
+reload_sound = &"reload_rifle"

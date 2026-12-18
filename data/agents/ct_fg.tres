@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AgentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/agent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ct_fg"
+display_name = "Poyraz"
+team = 0
+role = "ROLE_RECON"
+model_path = "res://assets/characters/agents/ct_fg.glb"
+arms_path = "res://assets/characters/agents/arms_ct_fg.glb"
+model_scale = 1.0
+callsign = "KESTREL-4"
+faction = "S.A.S."
+division = "22nd Special Air Service · Overwatch"
+gear_style = "sas_recon"
+preferred_weapon = &"longbow"
+portrait_id = &"ct_fg"
+accent_color = Color(0.24, 0.52, 0.84, 1)
+helmet_color = Color(0.17, 0.22, 0.26, 1)
+reference_url = "https://sketchfab.com/3d-models/swat-with-m4-d9f90f73acf34a2f938548384e6d3665"
+bio = "Long-range marksman providing overwatch and target interdiction."
+uniform_color = Color(0.22, 0.4, 0.52, 1)
+sleeve_color = Color(0.78, 0.8, 0.82, 1)

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AgentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/agent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ct_gear"
+display_name = "Atmaca"
+team = 0
+role = "ROLE_OPERATOR"
+model_path = "res://assets/characters/agents/ct_gear.glb"
+arms_path = "res://assets/characters/agents/arms_ct_gear.glb"
+model_scale = 1.0
+callsign = "WARDEN-2"
+faction = "S.A.S."
+division = "22nd Special Air Service · Counter-Terrorism"
+gear_style = "sas_operator"
+preferred_weapon = &"wasp"
+portrait_id = &"ct_gear"
+accent_color = Color(0.24, 0.52, 0.84, 1)
+helmet_color = Color(0.12, 0.15, 0.19, 1)
+reference_url = "https://sketchfab.com/3d-models/swat-with-m4-d9f90f73acf34a2f938548384e6d3665"
+bio = "Night-ops specialist equipped with twin-lens gas mask and tactical comms."
+uniform_color = Color(0.2, 0.3, 0.44, 1)
+sleeve_color = Color(0.72, 0.74, 0.78, 1)

@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fn57"
+display_name = "FIVE-SEVEN"
+kind = 0
+slot = 1
+buyer = 1
+price = 500
+kill_reward = 300
+damage = 31.0
+headshot_multiplier = 4.0
+armour_ratio = 0.9
+falloff = 0.85
+pellets = 1
+max_range = 80.0
+automatic = false
+rounds_per_minute = 400.0
+magazine = 20
+reserve = 100
+reload_time = 2.0
+draw_time = 0.8
+hip_spread = 0.65
+aim_spread = 0.28
+move_spread = 1.4
+bloom = 0.2
+recoil = 0.7
+recoil_side = 0.2
+move_multiplier = 0.96
+aim_fov = 58.0
+model_path = "res://assets/weapons/fn57.glb"
+model_scale = 1.36
+grip = Vector2(0.036, -0.022)
+support = Vector2(0.04, 0.0)
+magazine_point = Vector2(0.034, -0.055)
+ejector = Vector2(0.108, 0.055)
+sight_height = 0.071
+muzzle = Vector2(0.208, 0.05)
+bolt_travel = 0.035
+aim_distance = 0.4
+arms_drop = 0.16
+pistol_grip = true
+stock = false
+shot_sounds = 2
+reload_sound = &"reload_pistol"

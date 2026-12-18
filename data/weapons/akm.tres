@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"akm"
+display_name = "AKM"
+kind = 3
+slot = 0
+buyer = 2
+price = 2700
+kill_reward = 300
+damage = 36.0
+headshot_multiplier = 4.0
+armour_ratio = 0.775
+falloff = 0.98
+pellets = 1
+max_range = 150.0
+automatic = true
+rounds_per_minute = 600.0
+magazine = 30
+reserve = 90
+reload_time = 2.4
+draw_time = 1.0
+hip_spread = 0.55
+aim_spread = 0.2
+move_spread = 3.8
+bloom = 0.11
+recoil = 0.95
+recoil_side = 0.45
+move_multiplier = 0.86
+aim_fov = 48.0
+model_path = "res://assets/weapons/akm.glb"
+grip = Vector2(0.2625, -0.0095)
+support = Vector2(0.56, 0.053)
+magazine_point = Vector2(0.45, -0.04)
+ejector = Vector2(0.4, 0.1)
+sight_height = 0.128
+muzzle = Vector2(0.88, 0.08)
+shot_sounds = 3
+reload_sound = &"reload_rifle"

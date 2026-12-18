@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"svd"
+display_name = "SVD"
+kind = 4
+slot = 0
+buyer = 2
+price = 3800
+kill_reward = 300
+damage = 74.0
+headshot_multiplier = 4.0
+armour_ratio = 0.83
+falloff = 0.98
+pellets = 1
+max_range = 150.0
+automatic = false
+rounds_per_minute = 170.0
+magazine = 10
+reserve = 50
+reload_time = 3.2
+draw_time = 1.1
+hip_spread = 4.5
+aim_spread = 0.05
+move_spread = 4.5
+bloom = 0.5
+recoil = 2.4
+recoil_side = 0.4
+move_multiplier = 0.84
+aim_fov = 20.0
+model_path = "res://assets/weapons/svd.glb"
+grip = Vector2(0.25, -0.078)
+support = Vector2(0.6, -0.008)
+magazine_point = Vector2(0.458, -0.07)
+ejector = Vector2(0.46, 0.025)
+sight_height = 0.08
+muzzle = Vector2(1.208, 0.02)
+scope = 2
+bolt_travel = 0.06
+shot_sounds = 3
+reload_sound = &"reload_rifle"

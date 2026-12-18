@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AgentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/agent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ct_suit"
+display_name = "Doruk"
+team = 0
+role = "ROLE_BREACHER"
+model_path = "res://assets/characters/agents/ct_suit.glb"
+arms_path = "res://assets/characters/agents/arms_ct_suit.glb"
+model_scale = 1.0
+callsign = "ANVIL-3"
+faction = "S.A.S."
+division = "22nd Special Air Service · CQB Entry"
+gear_style = "sas_breacher"
+preferred_weapon = &"breacher"
+portrait_id = &"ct_suit"
+accent_color = Color(0.24, 0.52, 0.84, 1)
+helmet_color = Color(0.16, 0.19, 0.24, 1)
+reference_url = "https://sketchfab.com/3d-models/swat-with-m4-d9f90f73acf34a2f938548384e6d3665"
+bio = "Heavy ballistic breacher leading hard entries with buckshot and flashbangs."
+uniform_color = Color(0.26, 0.32, 0.42, 1)
+sleeve_color = Color(0.74, 0.75, 0.78, 1)

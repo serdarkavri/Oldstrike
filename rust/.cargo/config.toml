@@ -1,0 +1,3 @@
+[env]
+GDRUST_GODOT_API_JSON = { value = "godot_api/extension_api.json", relative = true }
+GDRUST_GODOT_INTERFACE_JSON = { value = "godot_api/gdextension_interface.json", relative = true }

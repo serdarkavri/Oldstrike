@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sv98"
+display_name = "SV-98"
+kind = 4
+slot = 0
+buyer = 0
+price = 1700
+kill_reward = 300
+damage = 88.0
+headshot_multiplier = 4.0
+armour_ratio = 0.85
+falloff = 0.98
+pellets = 1
+max_range = 150.0
+automatic = false
+rounds_per_minute = 50.0
+magazine = 10
+reserve = 50
+reload_time = 3.0
+draw_time = 1.1
+hip_spread = 5.0
+aim_spread = 0.02
+move_spread = 4.0
+bloom = 0.0
+recoil = 3.2
+recoil_side = 0.1
+move_multiplier = 0.92
+aim_fov = 18.0
+model_path = "res://assets/weapons/sv98.glb"
+grip = Vector2(0.318, -0.075)
+support = Vector2(0.6, -0.012)
+magazine_point = Vector2(0.465, -0.045)
+ejector = Vector2(0.45, 0.02)
+sight_height = 0.088
+muzzle = Vector2(1.2, 0.03)
+scope = 2
+pump_action = true
+shot_sounds = 2
+reload_sound = &"reload_rifle"

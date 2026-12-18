@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"m870"
+display_name = "M870"
+kind = 2
+slot = 0
+buyer = 0
+price = 1050
+kill_reward = 900
+damage = 24.0
+headshot_multiplier = 2.2
+armour_ratio = 0.5
+falloff = 0.74
+pellets = 9
+max_range = 45.0
+automatic = false
+rounds_per_minute = 70.0
+magazine = 8
+reserve = 32
+reload_time = 3.2
+draw_time = 0.9
+hip_spread = 3.0
+aim_spread = 2.5
+move_spread = 1.0
+bloom = 0.0
+recoil = 3.0
+recoil_side = 0.2
+move_multiplier = 0.88
+aim_fov = 58.0
+model_path = "res://assets/weapons/m870.glb"
+magazine_point = Vector2(0.43, 0.02)
+ejector = Vector2(0.46, 0.06)
+sight_height = 0.092
+muzzle = Vector2(1.0, 0.072)
+reload_style = 1
+bolt_travel = 0.07
+pump_action = true
+grip = Vector2(0.28, -0.015)
+grip_tilt = 12.0
+support = Vector2(0.6, 0.0)
+aim_distance = 0.3
+arms_drop = 0.1
+shot_sounds = 2
+reload_sound = &"reload_shell"

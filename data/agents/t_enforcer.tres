@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AgentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/agent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"t_enforcer"
+display_name = "Çakal"
+team = 1
+role = "ROLE_ENFORCER"
+model_path = "res://assets/characters/agents/t_enforcer.glb"
+arms_path = "res://assets/characters/agents/arms_t_enforcer.glb"
+model_scale = 1.0
+callsign = "SCORPION"
+faction = "Guerrilla"
+division = "Iron Front · Heavy Militia"
+gear_style = "guerrilla_enforcer"
+preferred_weapon = &"hammer"
+portrait_id = &"t_enforcer"
+accent_color = Color(0.84, 0.34, 0.22, 1)
+helmet_color = Color(0.36, 0.29, 0.2, 1)
+reference_url = "https://sketchfab.com/3d-models/csgo-terrorist-characters-8e72d0e070ee4369a9c2e5d3fca42b6a"
+bio = "Veteran insurgent fighter armed with high-calibre rifles and bandolier rigs."
+uniform_color = Color(0.52, 0.42, 0.28, 1)
+sleeve_color = Color(0.82, 0.74, 0.64, 1)

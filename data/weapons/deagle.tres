@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"deagle"
+display_name = "DE .50"
+kind = 0
+slot = 1
+buyer = 0
+price = 700
+kill_reward = 300
+damage = 53.0
+headshot_multiplier = 4.0
+armour_ratio = 0.93
+falloff = 0.88
+pellets = 1
+max_range = 80.0
+automatic = false
+rounds_per_minute = 260.0
+magazine = 7
+reserve = 35
+reload_time = 2.1
+draw_time = 0.9
+hip_spread = 0.6
+aim_spread = 0.2
+move_spread = 3.2
+bloom = 0.8
+recoil = 2.3
+recoil_side = 0.3
+move_multiplier = 0.92
+aim_fov = 58.0
+model_path = "res://assets/weapons/deagle.glb"
+model_scale = 1.36
+grip = Vector2(0.055, -0.022)
+support = Vector2(0.06, 0.0)
+magazine_point = Vector2(0.058, -0.055)
+ejector = Vector2(0.115, 0.06)
+sight_height = 0.077
+muzzle = Vector2(0.273, 0.056)
+bolt_travel = 0.04
+aim_distance = 0.4
+arms_drop = 0.16
+pistol_grip = true
+stock = false
+shot_sounds = 2
+reload_sound = &"reload_pistol"

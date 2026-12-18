@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AgentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/agent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"t_balaclava"
+display_name = "Gölge"
+team = 1
+role = "ROLE_INFILTRATOR"
+model_path = "res://assets/characters/agents/t_balaclava.glb"
+arms_path = "res://assets/characters/agents/arms_t_balaclava.glb"
+model_scale = 1.0
+callsign = "JACKAL"
+faction = "Guerrilla"
+division = "Red Cell · Urban Sabotage"
+gear_style = "guerrilla_infiltrator"
+preferred_weapon = &"scorpion"
+portrait_id = &"t_balaclava"
+accent_color = Color(0.84, 0.34, 0.22, 1)
+helmet_color = Color(0.34, 0.18, 0.14, 1)
+reference_url = "https://sketchfab.com/3d-models/csgo-terrorist-characters-8e72d0e070ee4369a9c2e5d3fca42b6a"
+bio = "Masked urban guerrilla specializing in fast flanks and explosive ambushes."
+uniform_color = Color(0.58, 0.32, 0.24, 1)
+sleeve_color = Color(0.84, 0.75, 0.68, 1)

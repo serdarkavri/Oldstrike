@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AgentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/agent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"t_stalker"
+display_name = "Akrep"
+team = 1
+role = "ROLE_MERCENARY"
+model_path = "res://assets/characters/agents/t_stalker.glb"
+arms_path = "res://assets/characters/agents/arms_t_stalker.glb"
+model_scale = 1.0
+callsign = "VULTURE"
+faction = "Guerrilla"
+division = "Wasteland Recon · Marksman"
+gear_style = "guerrilla_stalker"
+preferred_weapon = &"scar_h"
+portrait_id = &"t_stalker"
+accent_color = Color(0.84, 0.34, 0.22, 1)
+helmet_color = Color(0.3, 0.28, 0.19, 1)
+reference_url = "https://sketchfab.com/3d-models/csgo-terrorist-characters-8e72d0e070ee4369a9c2e5d3fca42b6a"
+bio = "Desert-goggled irregular scout tracking S.A.S. squads across sightlines."
+uniform_color = Color(0.42, 0.38, 0.26, 1)
+sleeve_color = Color(0.78, 0.74, 0.66, 1)

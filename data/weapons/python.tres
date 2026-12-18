@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"python"
+display_name = "PYTHON .357"
+kind = 0
+slot = 1
+buyer = 0
+price = 600
+kill_reward = 300
+damage = 62.0
+headshot_multiplier = 3.4
+armour_ratio = 0.93
+falloff = 0.94
+pellets = 1
+max_range = 80.0
+automatic = false
+rounds_per_minute = 150.0
+magazine = 6
+reserve = 24
+reload_time = 2.5
+draw_time = 0.9
+hip_spread = 0.6
+aim_spread = 0.18
+move_spread = 3.4
+bloom = 0.9
+recoil = 2.4
+recoil_side = 0.25
+move_multiplier = 0.9
+aim_fov = 58.0
+model_path = "res://assets/weapons/python.glb"
+model_scale = 1.36
+grip = Vector2(0.034, -0.034)
+support = Vector2(0.042, -0.028)
+magazine_point = Vector2(0.121, 0.036)
+ejector = Vector2(0.121, 0.044)
+sight_height = 0.0665
+muzzle = Vector2(0.29, 0.05)
+reload_style = 2
+aim_distance = 0.4
+arms_drop = 0.16
+pistol_grip = true
+stock = false
+shot_sounds = 2
+reload_sound = &"reload_pistol"

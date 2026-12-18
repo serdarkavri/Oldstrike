@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mp5"
+display_name = "MP5"
+kind = 1
+slot = 0
+buyer = 1
+price = 1250
+kill_reward = 600
+damage = 27.0
+headshot_multiplier = 4.0
+armour_ratio = 0.63
+falloff = 0.87
+pellets = 1
+max_range = 90.0
+automatic = true
+rounds_per_minute = 750.0
+magazine = 30
+reserve = 120
+reload_time = 2.3
+draw_time = 0.9
+hip_spread = 0.75
+aim_spread = 0.35
+move_spread = 1.3
+bloom = 0.08
+recoil = 0.45
+recoil_side = 0.25
+move_multiplier = 0.944
+aim_fov = 52.0
+model_path = "res://assets/weapons/mp5.glb"
+grip = Vector2(0.29, -0.04)
+support = Vector2(0.53, 0.036)
+magazine_point = Vector2(0.455, -0.055)
+ejector = Vector2(0.39, 0.095)
+muzzle = Vector2(0.7, 0.108)
+sight_height = 0.133
+bolt_travel = 0.05
+aim_distance = 0.3
+shot_sounds = 3
+reload_sound = &"reload_rifle"

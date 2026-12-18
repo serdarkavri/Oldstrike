@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"vector"
+display_name = "VECTOR"
+kind = 1
+slot = 0
+buyer = 0
+price = 1500
+kill_reward = 600
+damage = 24.0
+headshot_multiplier = 4.0
+armour_ratio = 0.6
+falloff = 0.83
+pellets = 1
+max_range = 90.0
+automatic = true
+rounds_per_minute = 1080.0
+magazine = 25
+reserve = 125
+reload_time = 2.4
+draw_time = 0.9
+hip_spread = 0.9
+aim_spread = 0.45
+move_spread = 1.2
+bloom = 0.06
+recoil = 0.36
+recoil_side = 0.3
+move_multiplier = 0.944
+aim_fov = 52.0
+model_path = "res://assets/weapons/vector.glb"
+grip = Vector2(0.268, -0.022)
+support = Vector2(0.545, 0.002)
+magazine_point = Vector2(0.432, -0.09)
+ejector = Vector2(0.475, 0.045)
+sight_height = 0.089
+muzzle = Vector2(0.638, 0.022)
+shot_sounds = 2
+reload_sound = &"reload_rifle"
