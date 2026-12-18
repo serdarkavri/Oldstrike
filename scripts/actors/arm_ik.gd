@@ -250,6 +250,15 @@ func _bend_spine() -> void:
 func _solve(side: Dictionary, target_ref: Transform3D) -> void:
 	var ref_to_skel := _skeleton_to_ref().affine_inverse()
 	var turn := ref_to_skel.basis.orthonormalized()
+	var wanted_ref := target_ref.basis.orthonormalized() * (side.fix as Basis)
+	# The wrist target points at the wrist bone. Put the palm where the Mixamo
+	# arms would put it, so the weapon ends up inside the hand.
+	var profile: Dictionary = side.profile
+	if not profile.is_empty():
+		var ref: Dictionary = REF_FRAME[side.key]
+		var palm_ref := target_ref.origin + target_ref.basis * (ref["palm"] as Vector3)
+		var palm_now := target_ref.origin + wanted_ref * (profile["palm"] as Vector3)
+		target_ref.origin += palm_ref - palm_now
 	var target := ref_to_skel * target_ref.origin
 	var upper := _skeleton.get_bone_global_pose(side.upper)
 	var lower := _skeleton.get_bone_global_pose(side.lower)
