@@ -4,6 +4,7 @@ Geliştirme bu klasörde sürüyor. `../strike_godot` (0.2.0) arşivdir, üzerin
 
 ## Sıradaki iş
 - [ ] APK'yı telefona kur, açılışı ve maçı doğrula.
+- [ ] Telefonda silah tutuşunu kontrol et: parmaklar kavramayı sarıyor mu, bıçak yumrukta mı.
 - [ ] Termux'e Rust (cargo) kur; Rust çekirdeğini bu telefonda yeniden derle.
 - [ ] APK derleme ortamını kur (JDK, Android SDK, Godot Android export şablonu) ve APK'yı telefonda üret.
 
