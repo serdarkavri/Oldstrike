@@ -122,6 +122,9 @@ func _test_view_model() -> void:
 		var palm_off := view._ik.palm_position(false).distance_to(view.gun.transform.origin) * 100.0
 		worst_palm = maxf(worst_palm, palm_off)
 		# The fingers have to point the same way as the authored Mixamo grip.
+		if data.id == &"m4a1":
+			print("   DEBUG measured=", view._ik.palm_position(false) * 100.0, " predicted=",
+					view._ik.palm_point(view._ik.right_hand, false) * 100.0, " wrist=", view._ik.right_hand.origin * 100.0)
 		var finger := (view._ik.palm_position(false) - view._ik.right_hand.origin).normalized()
 		var wanted := (view._ik.right_hand.basis.orthonormalized() * ArmIK.REF_FRAME["R"]["finger"]).normalized()
 		var angle := rad_to_deg(finger.angle_to(wanted))
