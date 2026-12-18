@@ -7,11 +7,25 @@ extends SkeletonModifier3D
 const HANDS := GunHold.HANDS
 const SUPPORT_POINT := GunHold.SUPPORT_POINT
 const MAGAZINE_POINT := GunHold.MAGAZINE_POINT
-## Wrist basis correction for the canonical Sketchfab agent arm rigs.
-const CANON_WRIST: Dictionary = {
-	"R": Basis(Vector3(0, 1, 0), Vector3(0, 0, -1), Vector3(-1, 0, 0)),
-	"L": Basis(Vector3(0, -1, 0), Vector3(0, 0, -1), Vector3(1, 0, 0)),
+
+## Hand frame of the Mixamo arms rig, measured from its rest pose: the finger
+## direction, the palm normal (out of the palm) and the palm point relative to
+## the wrist bone. The canonical agent arm rigs are matched to this frame, so
+## every rig puts the weapon in the hand the same way.
+const REF_FRAME: Dictionary = {
+	"R": {
+		"finger": Vector3(0.533037, 0.821995, 0.200491),
+		"normal": Vector3(0.643575, -0.240076, -0.726756),
+		"palm": Vector3(0.056232, 0.107249, 0.034487),
+	},
+	"L": {
+		"finger": Vector3(-0.242013, 0.914342, 0.324667),
+		"normal": Vector3(0.668366, -0.085466, 0.738906),
+		"palm": Vector3(-0.031801, 0.122158, 0.053800),
+	},
 }
+## Share of the total curl each finger joint takes.
+const CURL_SHARE: Array[float] = [0.45, 0.32, 0.23]
 
 ## Wrist targets in world space (or ViewModel local space when `local_root != null`).
 var right_hand := Transform3D.IDENTITY
