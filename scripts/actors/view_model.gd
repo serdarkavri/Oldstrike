@@ -363,7 +363,7 @@ func _pose(gun_at: Transform3D) -> void:
 		gun.set_bolt(pump)
 		left = gun_at * _hold.left.translated(Vector3(0, 0, pump * gun.data.bolt_travel))
 	if gun.data.is_knife():
-		left = Transform3D(Basis.from_euler(Vector3(0.75, -0.5, -0.5)), Vector3(-0.17, -0.235, -0.33)) * ArmIK.HANDS.left_on_grip
+		left = Transform3D(Basis.from_euler(Vector3(0.28, 0.25, -0.55)), Vector3(-0.145, -0.155, -0.33)) * ArmIK.HANDS.left_on_grip
 		_hold.fingers = ArmIK.HANDS.left_on_grip_fingers
 	gun.transform = gun_at
 	gun.visible = _task_blend < 0.7 and maxf(_cock_blend, _throw_left / THROW_TIME) < 0.65
