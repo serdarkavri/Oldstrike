@@ -156,30 +156,41 @@ func set_right_fist(closed: bool) -> void:
 
 
 ## Curls the fingers of canonical first-person/third-person agent arm rigs.
-## The curl axis comes from the rig's own palm normal, so the fingers bend into
-## the palm instead of splaying sideways, and the curl is shared between the
-## three joints of a finger.
-func set_canonical_fingers(left_curl: float, right_curl: float) -> void:
+## The curl axis is the rig's own hand-local axis, turned into each joint's
+## parent frame, and every joint keeps its rest rotation.
+func set_canonical_fingers(left_curl: float, right_curl: float, closed_right_index := false) -> void:
 	if _skeleton == null:
 		return
 	for pair: Array in [["Left", left_curl, 1], ["Right", right_curl, 0]]:
 		var prefix: String = pair[0]
 		var curl: float = pair[1]
 		var profile: Dictionary = _sides[pair[2]].profile
-		var axis: Vector3 = profile.get("curl", Vector3.BACK)
-		var thumb_axis: Vector3 = profile.get("thumb", Vector3.BACK)
+		var hand_curl_axis: Vector3 = profile.get("curl", Vector3.BACK)
+		var hand_thumb_axis: Vector3 = profile.get("thumb", Vector3.BACK)
 		for f: String in ["Index", "Middle", "Ring", "Pinky"]:
 			var amount := curl
-			if f == "Index" and prefix == "Right":
-				amount = curl * 0.6
+			if f == "Index" and prefix == "Right" and not closed_right_index:
+				amount = curl * 0.45
+			var parent_basis := Basis.IDENTITY
 			for k in 3:
-				var idx := _skeleton.find_bone("%sHand%s%d" % [prefix, f, k])
-				if idx >= 0:
-					_skeleton.set_bone_pose_rotation(idx, Quaternion(axis, amount * CURL_SHARE[k]))
+				var idx := _skeleton.find_bone("%sHand%s%d" % [prefix, f, k + 1])
+				if idx < 0:
+					continue
+				var rest_b := _skeleton.get_bone_rest(idx).basis.orthonormalized()
+				var local_axis := (parent_basis.inverse() * hand_curl_axis).normalized()
+				var delta_q := Quaternion(local_axis, amount * CURL_SHARE[k])
+				_skeleton.set_bone_pose_rotation(idx, delta_q * rest_b.get_rotation_quaternion())
+				parent_basis = parent_basis * rest_b
+		var thumb_parent := Basis.IDENTITY
 		for k in 3:
-			var tidx := _skeleton.find_bone("%sHandThumb%d" % [prefix, k])
-			if tidx >= 0:
-				_skeleton.set_bone_pose_rotation(tidx, Quaternion(thumb_axis, curl * 0.55 * CURL_SHARE[k]))
+			var tidx := _skeleton.find_bone("%sHandThumb%d" % [prefix, k + 1])
+			if tidx < 0:
+				continue
+			var rest_b := _skeleton.get_bone_rest(tidx).basis.orthonormalized()
+			var local_axis := (thumb_parent.inverse() * hand_thumb_axis).normalized()
+			var delta_q := Quaternion(local_axis, curl * 0.42 * CURL_SHARE[k])
+			_skeleton.set_bone_pose_rotation(tidx, delta_q * rest_b.get_rotation_quaternion())
+			thumb_parent = thumb_parent * rest_b
 
 
 ## Real palm point of a solved hand, in the space of the reference root.
