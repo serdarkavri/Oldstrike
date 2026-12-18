@@ -162,6 +162,9 @@ func _test_files() -> void:
 func _test_cleanup() -> void:
 	print("cleanup")
 	var counts: Array[int] = []
+	# Fixed seed: the bots must die in the same order every run, otherwise the
+	# object count at the sampling points moves by more than the leak itself.
+	seed(4242)
 	for i in 4:
 		Game.mode = Game.Mode.FREE_FOR_ALL
 		Game.bot_count = 5
